@@ -61,6 +61,13 @@ Naming: `.g-{component}`, `--{variant}`, `__{part}`. State is set with native at
 - Info, success, warning and error share the same inverse surface; the icon marks the type. `.g-snackbar--inline` is a static preview for docs only.
 - Use `.g-alert` instead for anything that must stay on the page, and for blocking errors.
 
+## Banner — `.g-banner`
+- Full-width announcement bar right after `</header>`: one short message, one link, one close button. Use it for promotions or events that last days or weeks.
+- Markup: `div.g-banner[data-glue-banner="id"]` > `a.g-banner__link` + `button.g-banner__close[data-glue-banner-close][aria-label]` with a 2px line close icon. glue.js hides it on close and remembers the close per id; change the id for a new announcement.
+- Navy (`--color-action-primary-bg/fg`), never coral. Scrolls with the page; never fixed. One per page.
+- Link text says the benefit or verb + object ("Get 3 months of free IxDF membership"), never "here". External links: `target="_blank" rel="noopener"` + visually hidden "(opens in a new tab)".
+- Not for errors or action feedback: use `.g-alert` or `.g-snackbar`.
+
 ## Skeleton — `.g-skeleton`
 - Loading placeholder in the shape of the real content. Shapes: `--text`, `--label`, `--heading`, `--avatar`, `--button`, `--media`.
 - Wrap the loading region with `aria-busy="true"`, put `aria-hidden="true"` on the shapes and add `<span class="g-visually-hidden">Cargando…</span>`.

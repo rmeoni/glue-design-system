@@ -1210,6 +1210,62 @@ body:has(.g-snackbar[data-open="true"]) .g-back-to-top {
 }
 
 /* =========================================================
+   BANNER (announcement bar under the navbar)
+   One short message with one link, full width. Navy, because navy is
+   for action; never coral. Scrolls away with the page; glue.js closes
+   it and remembers the close per banner id.
+   ========================================================= */
+.g-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--size-control-md);
+  padding: var(--space-1) var(--space-12);
+  background-color: var(--color-action-primary-bg);
+  color: var(--color-action-primary-fg);
+  font: var(--font-weight-semibold) var(--font-size-14)/var(--font-line-height-20) var(--font-family-sans);
+  text-align: center;
+}
+.g-banner[hidden] { display: none; }
+
+.g-banner__link,
+.g-banner__link:hover {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+}
+.g-banner__link { text-decoration-thickness: var(--border-width-thin); }
+.g-banner__link:hover { text-decoration-thickness: var(--border-width-focus); }
+
+.g-banner__close {
+  position: absolute;
+  top: 50%;
+  right: var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-control-sm);
+  height: var(--size-control-sm);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+.g-banner__close svg { width: var(--size-icon-md); height: var(--size-icon-md); }
+.g-banner__close:hover { background-color: color-mix(in srgb, currentColor 12%, transparent); }
+
+/* The coral ring would be hard to see on navy: use the text color */
+.g-banner :is(.g-banner__link, .g-banner__close):focus-visible { outline-color: currentColor; }
+
+@media (max-width: 479px) {
+  .g-banner { padding-left: var(--space-4); }
+}
+
+/* =========================================================
    SKELETON (loading placeholder)
    Grey shapes in the layout of the content that is loading, with a
    highlight sweeping left → right every duration.loop. Colors are

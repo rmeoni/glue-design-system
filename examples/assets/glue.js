@@ -1,5 +1,5 @@
 /* Glue Design System — glue.js
-   Optional behavior for the examples: theme toggle, mobile menu, chip toggle, back to top, snackbar.
+   Optional behavior for the examples: theme toggle, mobile menu, chip toggle, back to top, snackbar, banner.
    Components work without it; it only wires state to the attributes the CSS reads. */
 (function () {
   var root = document.documentElement;
@@ -7,9 +7,17 @@
   // Labels go through i18n.js when it is loaded; Spanish otherwise.
   function T(es) { return window.Glue && window.Glue.t ? window.Glue.t(es) : es; }
 
-  // Theme: saved choice, else the OS preference
+  // Theme: saved choice, else the OS preference. The "theme" cookie on the
+  // uxrodrigo.com parent domain is shared with the portfolio, so a choice made
+  // on either site sticks on both; localStorage stays as the local fallback.
+  var THEME_COOKIE = /(?:^|;\s*)theme=(light|dark)/;
+  function saveTheme(value) {
+    try { localStorage.setItem(KEY, value); } catch (err) {}
+    var shared = /(^|\.)uxrodrigo\.com$/.test(location.hostname) ? "; domain=uxrodrigo.com; Secure" : "";
+    document.cookie = "theme=" + value + "; path=/; max-age=31536000; SameSite=Lax" + shared;
+  }
   try {
-    var saved = localStorage.getItem(KEY);
+    var saved = (document.cookie.match(THEME_COOKIE) || [])[1] || localStorage.getItem(KEY);
     if (saved) root.setAttribute("data-theme", saved);
   } catch (e) {}
 
@@ -41,7 +49,7 @@
     if (t) {
       var next = currentTheme() === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
-      try { localStorage.setItem(KEY, next); } catch (err) {}
+      saveTheme(next);
       syncToggles();
       return;
     }
@@ -68,6 +76,17 @@
       return;
     }
 
+    var bannerClose = e.target.closest("[data-glue-banner-close]");
+    if (bannerClose) {
+      var banner = bannerClose.closest(".g-banner");
+      if (banner) {
+        banner.hidden = true;
+        var id = banner.getAttribute("data-glue-banner");
+        if (id) { try { localStorage.setItem("glue-banner:" + id, "closed"); } catch (err) {} }
+      }
+      return;
+    }
+
     var snackClose = e.target.closest("[data-glue-snackbar-close]");
     if (snackClose) {
       hideSnackbar(snackClose.closest(".g-snackbar"));
@@ -77,6 +96,13 @@
     if (e.target.closest("[data-glue-top]")) {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
+  });
+
+  // Banner: <div class="g-banner" data-glue-banner="id"> stays closed once the visitor closes it.
+  document.querySelectorAll(".g-banner[data-glue-banner]").forEach(function (banner) {
+    try {
+      if (localStorage.getItem("glue-banner:" + banner.getAttribute("data-glue-banner")) === "closed") banner.hidden = true;
+    } catch (err) {}
   });
 
   // Snackbar: Glue.snackbar("id", "Optional new message").

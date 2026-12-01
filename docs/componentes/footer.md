@@ -34,7 +34,7 @@ Cierre de página con el mismo estilo que uxrodrigo.com: una superficie navy (ca
 
 - **Enlaces principales (`.g-footer__nav`):** los mismos del navbar, en el mismo orden y con el mismo `aria-current`. 17 px, medium, separados 32 px (24 px en móvil).
 - **Contacto (`.g-footer__contact`):** título h3 (24/32 bold) en `footer.text`, texto en `footer.text-muted` y el email con el icono de sobre de 18 px (Material `email`) a 13 px medium.
-- **Redes (`.g-footer__links`):** IxDF, Dribbble, LinkedIn, Goodreads, GitHub e Instagram, en columna a 13 px semibold (en fila bajo 992 px). Abren en una pestaña nueva, con `rel="noopener"` y el aviso oculto "(se abre en una pestaña nueva)".
+- **Redes (`.g-footer__links`):** IxDF, Dribbble, LinkedIn, Goodreads, GitHub, Instagram y WhatsApp (`https://wa.me/50231092159`, abre un chat con +502 3109 2159), en columna a 13 px semibold (en fila bajo 992 px). Abren en una pestaña nueva, con `rel="noopener"` y el aviso oculto "(se abre en una pestaña nueva)".
 - **Columnas (`.g-footer__main`):** enlaces · contacto · redes (`1fr auto auto`, separadas `8vw`), como en uxrodrigo.com; una sola columna bajo 992 px.
 - **Barra inferior (`.g-footer__bottom`):** 11 px, `footer.text-muted`; los enlaces en `footer.text`; puntos de 3 px entre elementos (`.g-footer__dot`, decorativos).
 - Ancho completo, como el navbar: márgenes `3vw` en escritorio (mínimo el gutter).

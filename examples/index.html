@@ -28,12 +28,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../dist/glue.css?v=a37478e8">
+  <link rel="stylesheet" href="../dist/glue.css?v=ffbbe7a5">
+  <script>/* Theme before first paint: shared "theme" cookie (uxrodrigo.com), else this site's choice, else the OS (glue.js) */
+    (function () {
+      try {
+        var t = (document.cookie.match(/(?:^|;\s*)theme=(light|dark)/) || [])[1] || localStorage.getItem("glue-theme");
+        if (t) document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
   <script>/* Skeleton while the page paints; glue.js removes it. Failsafe after 4 s. */
     document.documentElement.classList.add("g-js", "g-is-loading");
     setTimeout(function () { document.documentElement.classList.remove("g-is-loading"); }, 4000);
   </script>
-  <script src="assets/i18n.js?v=b2a9f0bb"></script>
+  <script src="assets/i18n.js?v=81ac76c1"></script>
   <style>
     /* Style-guide only helpers (not part of Glue) */
     .sg-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--space-3); margin-bottom: var(--space-8); }
@@ -119,6 +127,10 @@
     </nav>
   </div>
 </header>
+<div class="g-banner" data-glue-banner="ixdf-membership">
+  <a class="g-banner__link" href="https://ixdf.org/why-learn-design-with-ixdf?r=rodrigo-meono" target="_blank" rel="noopener">Obtén 3 meses gratis de membresía en IxDF<span class="g-visually-hidden"> (se abre en una pestaña nueva)</span></a>
+  <button class="g-banner__close" type="button" data-glue-banner-close aria-label="Cerrar aviso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+</div>
 
 <main id="main">
   <!-- Hero -->
@@ -676,6 +688,29 @@
         </div>
       </div>
 
+      <div class="g-stack" id="banner">
+        <h3>Banner</h3>
+        <p class="g-text-secondary" style="max-width: 720px">Barra de anuncio de ancho completo, justo debajo del navbar: un solo mensaje con un enlace y un botón para cerrar. Se desplaza con la página y, si tiene <code>data-glue-banner</code>, recuerda que la persona la cerró. Es la que ves arriba de esta página.</p>
+        <div class="g-grid">
+          <div class="g-col-md-8 g-col-lg-6">
+            <div class="sg-theme-panel" data-theme="light">
+              <div class="g-banner">
+                <a class="g-banner__link" href="#banner">Obtén 3 meses gratis de membresía en IxDF</a>
+                <button class="g-banner__close" type="button" data-glue-banner-close aria-label="Cerrar aviso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+              </div>
+            </div>
+          </div>
+          <div class="g-col-md-8 g-col-lg-6">
+            <div class="sg-theme-panel" data-theme="dark">
+              <div class="g-banner">
+                <a class="g-banner__link" href="#banner">Obtén 3 meses gratis de membresía en IxDF</a>
+                <button class="g-banner__close" type="button" data-glue-banner-close aria-label="Cerrar aviso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="g-stack">
         <h3>Tarjetas</h3>
         <div class="g-grid">
@@ -759,6 +794,7 @@
         <a href="https://www.goodreads.com/user/show/125711399-rodrigo-manuel" target="_blank" rel="noopener">Goodreads<span class="g-visually-hidden"> (se abre en una pestaña nueva)</span></a>
         <a href="https://github.com/rmeoni" target="_blank" rel="noopener">GitHub<span class="g-visually-hidden"> (se abre en una pestaña nueva)</span></a>
         <a href="https://www.instagram.com/uxrodrigo" target="_blank" rel="noopener">Instagram<span class="g-visually-hidden"> (se abre en una pestaña nueva)</span></a>
+        <a href="https://wa.me/50231092159" target="_blank" rel="noopener">WhatsApp<span class="g-visually-hidden"> (se abre en una pestaña nueva)</span></a>
     </nav>
     </div>
   </div>
@@ -769,7 +805,7 @@
 
 <div class="g-snackbar" id="sg-live" role="status" aria-live="polite" data-open="false"></div>
 
-<script src="assets/glue.js?v=fa7fb62d"></script>
+<script src="assets/glue.js?v=ac0f73ba"></script>
 <script>
   // Style guide only: switch the skeleton demo between loading and loaded.
   (function () {
