@@ -33,6 +33,11 @@
     (function () {
       try {
         var t = (document.cookie.match(/(?:^|;\s*)theme=(light|dark)/) || [])[1] || localStorage.getItem("glue-theme");
+        if (!/(?:^|;\s*)theme=/.test(document.cookie)) {
+          /* No shared choice yet: share the theme shown here, so uxrodrigo.com opens the same */
+          t = t || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          document.cookie = "theme=" + t + "; path=/; max-age=31536000; SameSite=Lax" + (/(^|\.)uxrodrigo\.com$/.test(location.hostname) ? "; domain=uxrodrigo.com; Secure" : "");
+        }
         if (t) document.documentElement.setAttribute("data-theme", t);
       } catch (e) {}
     })();
