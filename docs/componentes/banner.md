@@ -10,9 +10,9 @@ Barra de anuncio de ancho completo, justo debajo del navbar: un solo mensaje con
 
 ```html
 </header>
-<div class="g-banner" data-glue-banner="ixdf-membership">
-  <a class="g-banner__link" href="https://ixdf.org/why-learn-design-with-ixdf?r=rodrigo-meono" target="_blank" rel="noopener">
-    Obtén 3 meses gratis de membresía en IxDF<span class="g-visually-hidden"> (se abre en una pestaña nueva)</span>
+<div class="g-banner" data-glue-banner="discovery-session">
+  <a class="g-banner__link" href="https://www.uxrodrigo.com/book-a-call.html" target="_blank" rel="noopener">
+    Agenda una sesión de descubrimiento gratis conmigo<span class="g-visually-hidden"> (se abre en una pestaña nueva)</span>
   </a>
   <button class="g-banner__close" type="button" data-glue-banner-close aria-label="Cerrar aviso">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -31,7 +31,7 @@ Barra de anuncio de ancho completo, justo debajo del navbar: un solo mensaje con
 
 ## Reglas
 
-- ✅ Un solo banner por página y un solo enlace, con verbo + objeto o el beneficio: "Obtén 3 meses gratis de membresía en IxDF".
+- ✅ Un solo banner por página y un solo enlace, con verbo + objeto o el beneficio: "Agenda una sesión de descubrimiento gratis conmigo".
 - ✅ Una línea en escritorio. Si en móvil pasa a dos, acorta el texto.
 - ✅ Siempre botón de cerrar con `aria-label`. Los enlaces externos llevan `target="_blank" rel="noopener"` y el aviso oculto "(se abre en una pestaña nueva)".
 - ❌ No digas "aquí" ni "haz clic aquí": el enlace tiene que tener sentido solo.
