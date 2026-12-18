@@ -6,6 +6,7 @@ Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versionado 
 
 ### Cambiado
 - Navbar sin interruptor de tema ni botón de idioma, en la barra y en el menú móvil de las cuatro páginas: ahora están en los ajustes de accesibilidad, como en uxrodrigo.com. `.g-theme-switch` y `.g-lang-toggle` siguen disponibles para interfaces sin ese panel.
+- En el teléfono, los botones redondos (accesibilidad y volver arriba) están 24 px más arriba, a 40 px del borde inferior.
 - El botón de volver arriba sube según el alto real del snackbar, también cuando ocupa dos líneas.
 - Las tablas de la guía viva se desplazan dentro de su caja: ya no crean scroll horizontal en la página a 320 px.
 - Footer con el estilo de uxrodrigo.com: superficie navy (casi negra en oscuro), los mismos enlaces que el navbar en una fila (`.g-footer__nav`, 17 px) y una barra inferior con copyright y enlaces legales separados por puntos (`.g-footer__bottom-inner`, `.g-footer__dot`). Nuevos tokens `color.footer.*` por tema; foco en `coral.400` para que se vea sobre navy. Las cuatro páginas usan el footer nuevo.

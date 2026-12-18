@@ -32,7 +32,7 @@ Botón redondo fijo abajo a la derecha que abre un panel con las preferencias de
 
 | | Escritorio (≥ 768 px) | Teléfono (< 768 px) |
 |---|---|---|
-| Botón `.g-a11y-button` | 44 px, a 16 px del borde; 12 px encima de `.g-back-to-top` si existe | igual |
+| Botón `.g-a11y-button` | 44 px, a 16 px del borde; 12 px encima de `.g-back-to-top` si existe | A 40 px del borde inferior; "Volver arriba" sube con él |
 | Panel `.g-a11y-panel` | 400 × 560 px, `radius.xl`, a la izquierda del botón. Aparece subiendo con un fundido (`duration.base`) | Hoja inferior a todo el ancho, con la página oscurecida (`bg.scrim`) |
 | Superficie | `bg.raised`, `border.floating`, `elevation.floating` | igual |
 

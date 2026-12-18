@@ -1384,6 +1384,12 @@ body:has(.g-back-to-top) .g-a11y-button {
   bottom: calc(var(--g-floating-bottom, var(--space-4)) + var(--size-control-md) + var(--space-3));
 }
 
+/* Phones: 24px higher, clear of the browser bar and the home indicator.
+   Back-to-top moves too, so the pair stays together. */
+@media (max-width: 767px) {
+  :root { --g-floating-bottom: calc(var(--space-4) + var(--space-6)); }
+}
+
 .g-a11y-panel {
   position: fixed;
   /* To the left of the round buttons */
