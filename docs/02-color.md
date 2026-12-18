@@ -52,6 +52,7 @@ Separados del coral para que un error nunca se confunda con el acento de marca.
 | `color.bg.surface-alt` | navy.50 | neutral.800 | Paneles con tinte de marca |
 | `color.bg.raised` | white | neutral.800 | Tarjetas |
 | `color.bg.inverse` | navy.700 | navy.200 | Sección de cierre / CTA |
+| `color.bg.scrim` | negro al 60% | igual | Oscurece la página detrás de una hoja modal |
 | `color.text.primary` | neutral.900 | neutral.100 | Texto y títulos |
 | `color.text.secondary` | neutral.600 | neutral.400 | Descripciones, metadatos |
 | `color.text.accent` | coral.600 | coral.400 | Eyebrows, viñetas |
@@ -60,6 +61,7 @@ Separados del coral para que un error nunca se confunda con el acento de marca.
 | `color.border.default` | neutral.200 | neutral.700 | Divisores (decorativo) |
 | `color.border.control` | neutral.500 | neutral.500 | Bordes de campos y chips (≥3:1) |
 | `color.border.strong` | navy.700 | neutral.100 | Hover y foco de campos |
+| `color.border.floating` | white | neutral.700 | Borde del panel de ajustes: solo se nota en oscuro |
 | `color.focus-ring` | coral.600 | coral.400 | Anillo de foco |
 | `color.action.primary-bg` / `-hover` / `-fg` | navy.700 / 800 / white | navy.200 / 100 / navy.900 | Botón primario |
 | `color.action.secondary-border` / `-fg` / `-bg-hover` | navy.700 / navy.700 / navy.50 | neutral.100 / neutral.100 / neutral.700 | Botón secundario y ghost |
@@ -67,6 +69,7 @@ Separados del coral para que un error nunca se confunda con el acento de marca.
 | `color.action.chip-bg-selected` / `-fg-selected` | coral.600 / white | coral.400 / neutral.900 | Chip seleccionado |
 | `color.action.disabled-bg` / `-fg` | neutral.100 / 500 | neutral.800 / 500 | Deshabilitado |
 | `color.action.on-inverse` | navy.200 | navy.700 | Acción de texto sobre `bg.inverse` (snackbar) |
+| `color.action.floating-bg` / `-hover` / `-fg` | navy.100 / 200 / 700 | igual | Botón de ajustes de accesibilidad |
 | `color.skeleton.base` / `-highlight` | neutral.100 / 50 | neutral.700 / 600 | Skeleton de carga (decorativo) |
 | `color.footer.bg` / `-bottom-bg` / `-border` | navy.700 / 800 / 700 | neutral.900 / black / neutral.700 | Footer |
 | `color.footer.text` / `-text-muted` / `-disabled` / `-focus` | white / navy.200 / navy.400 / coral.400 | navy.100 / neutral.400 / neutral.500 / coral.400 | Footer |
@@ -86,6 +89,7 @@ En CSS cada token es una variable: `color.action.primary-bg` → `var(--color-ac
 | navy.700 sobre white (hover de secundario en `--inverse`, claro) | 11.78:1 | AAA |
 | navy.200 sobre navy.900 (hover de secundario en `--inverse`, oscuro) | 11.80:1 | AAA |
 | navy.200 sobre navy.700 / navy.700 sobre navy.200 (`action.on-inverse`, acción del snackbar) | 7.67:1 | AAA |
+| navy.700 sobre navy.100 / navy.200 (`action.floating`) | 9.58:1 / 7.67:1 | AAA |
 | coral.400 sobre neutral.900 | 6.78:1 | AA |
 | neutral.400 sobre neutral.900 | 5.58:1 | AA |
 | green.600 / red.600 / amber.700 sobre white | 5.35 / 6.54 / 5.93 | AA |

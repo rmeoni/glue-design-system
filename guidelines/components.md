@@ -84,7 +84,7 @@ Naming: `.g-{component}`, `--{variant}`, `__{part}`. State is set with native at
 ## Navbar — `header.g-navbar`
 - Structure: `.g-container > .g-navbar__inner > (a.g-navbar__brand.g-logo, ul.g-navbar__links, .g-navbar__actions)` plus `nav.g-navbar__panel` for mobile.
 - Links `.g-navbar__link` with `aria-current="page"` on the current one. Max 5 links.
-- Actions: optional secondary `--md` button (shows ≥1280px), primary `--md` CTA, theme toggle, menu button (`aria-expanded`, `aria-controls`, hidden ≥992px).
+- Actions: optional secondary `--md` button (shows ≥1280px), primary `--md` CTA, menu button (`aria-expanded`, `aria-controls`, hidden ≥992px). Theme and language are not in the navbar: they live in the accessibility settings.
 - Below 480px the bar hides its buttons: repeat the primary CTA inside `.g-navbar__panel` as `g-button g-button--md g-button--block`.
 
 ### Navbar link states
@@ -111,8 +111,14 @@ Naming: `.g-{component}`, `--{variant}`, `__{part}`. State is set with native at
 
 ## Breadcrumbs — `nav.g-breadcrumbs[aria-label] > ol > li`, current item is `<span aria-current="page">`.
 
+## Accessibility settings — `.g-a11y-button` + `dialog.g-a11y-panel`
+- On every page. Load `examples/assets/accessibility.js` in `<head>`, before `i18n.js`: it creates the button and the panel, so do not write their markup.
+- Button: 44px, bottom right, above `.g-back-to-top`. Panel: 400×560px beside it; under 768px, a bottom sheet over a dimmed page.
+- Options: text size 1.0x–2.0x, language, dark mode, text spacing, underlined links. Do not repeat theme or language elsewhere.
+- Use type tokens (`--font-size-*`, `--typography-*`) for all text: px sizes do not grow. Do not give text containers a fixed height.
+
 ## Utilities
-`.g-stack`, `.g-cluster`, `.g-gap-*`, `.g-text-secondary`, `.g-text-accent`, `.g-text-center`, `.g-h1…h6`, `.g-lead`, `.g-small`, `.g-divider`, `.g-visually-hidden`, `.g-skip-link`, `.g-theme-switch` (theme switch from uxrodrigo.com: sun · track with knob · moon, `role="switch"` + `aria-checked`, label "Modo oscuro"; copy its markup from any page in `examples/`), `.g-lang-toggle` (globe icon + target language code, placed after the theme switch, as on uxrodrigo.com), `.g-back-to-top`.
+`.g-stack`, `.g-cluster`, `.g-gap-*`, `.g-text-secondary`, `.g-text-accent`, `.g-text-center`, `.g-h1…h6`, `.g-lead`, `.g-small`, `.g-divider`, `.g-visually-hidden`, `.g-skip-link`, `.g-theme-switch` (theme switch from uxrodrigo.com: sun · track with knob · moon, `role="switch"` + `aria-checked`, label "Modo oscuro"; copy its markup from `examples/index.html`), `.g-lang-toggle` (globe icon + target language code), `.g-back-to-top`.
 
 ## Do not
 - Invent new components when composition with existing ones works.

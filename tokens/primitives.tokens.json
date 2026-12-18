@@ -159,7 +159,8 @@
     "$type": "shadow",
     "sm":   { "$value": { "color": "#0000001F", "offsetX": "0px", "offsetY": "4px",  "blur": "12px", "spread": "0px" } },
     "card": { "$value": { "color": "#15318014", "offsetX": "0px", "offsetY": "10px", "blur": "40px", "spread": "0px" } },
-    "lg":   { "$value": { "color": "#0000001C", "offsetX": "0px", "offsetY": "15px", "blur": "40px", "spread": "0px" } }
+    "lg":   { "$value": { "color": "#0000001C", "offsetX": "0px", "offsetY": "15px", "blur": "40px", "spread": "0px" } },
+    "soft": { "$value": { "color": "#00000033", "offsetX": "0px", "offsetY": "0px",  "blur": "14px", "spread": "0px" } }
   },
   "duration": {
     "$type": "duration",

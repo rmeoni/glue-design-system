@@ -31,6 +31,7 @@ Todos los componentes viven en [`css/components.css`](../css/components.css), us
 | Estadística | `.g-stats`, `.g-stat` | [estadistica.md](componentes/estadistica.md) |
 | Cita | `.g-quote` | [cita.md](componentes/cita.md) |
 | Breadcrumbs | `.g-breadcrumbs` | [breadcrumbs.md](componentes/breadcrumbs.md) |
+| Ajustes de accesibilidad | `.g-a11y-button`, `.g-a11y-panel` | [ajustes-de-accesibilidad.md](componentes/ajustes-de-accesibilidad.md) |
 | Utilidades | `.g-theme-switch`, `.g-back-to-top`, `.g-skip-link`, `.g-visually-hidden`, `.g-divider` | [utilidades.md](componentes/utilidades.md) |
 
 Ver todos en vivo: [`examples/index.html`](../examples/index.html).

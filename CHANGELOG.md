@@ -5,6 +5,9 @@ Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versionado 
 ## [Sin publicar]
 
 ### Cambiado
+- Navbar sin interruptor de tema ni botón de idioma, en la barra y en el menú móvil de las cuatro páginas: ahora están en los ajustes de accesibilidad, como en uxrodrigo.com. `.g-theme-switch` y `.g-lang-toggle` siguen disponibles para interfaces sin ese panel.
+- El botón de volver arriba sube según el alto real del snackbar, también cuando ocupa dos líneas.
+- Las tablas de la guía viva se desplazan dentro de su caja: ya no crean scroll horizontal en la página a 320 px.
 - Footer con el estilo de uxrodrigo.com: superficie navy (casi negra en oscuro), los mismos enlaces que el navbar en una fila (`.g-footer__nav`, 17 px) y una barra inferior con copyright y enlaces legales separados por puntos (`.g-footer__bottom-inner`, `.g-footer__dot`). Nuevos tokens `color.footer.*` por tema; foco en `coral.400` para que se vea sobre navy. Las cuatro páginas usan el footer nuevo.
 - Navbar y footer de borde a borde, como en uxrodrigo.com: su contenedor ya no se limita a 1234 px, así que en pantallas anchas su margen lateral es menor que el del cuerpo (navbar 32 px; footer 3vw en escritorio).
 - Botón de idioma: el mismo de uxrodrigo.com, globo terráqueo + código del idioma destino (`EN`/`ES`), también en el menú móvil (globo + "English"/"Español"). Va después del interruptor de tema, como en el portafolio.
@@ -13,6 +16,7 @@ Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versionado 
 - La sección "Alertas" de la guía viva (`examples/index.html`) muestra los cuatro tipos (info, éxito, aviso, error) como snackbars de Material 3, con botones para verlos en vivo. Nueva variante `.g-snackbar--inline` para vistas estáticas en documentación.
 
 ### Añadido
+- Componente **Ajustes de accesibilidad** (`.g-a11y-button`, `.g-a11y-panel`, `examples/assets/accessibility.js`): botón redondo abajo a la derecha que abre un panel (hoja inferior en el teléfono) con tamaño del texto de 1.0x a 2.0x, idioma, modo oscuro, espacio en el texto y enlaces subrayados. Las preferencias se guardan. Tokens `color.action.floating-*`, `color.bg.scrim`, `color.border.floating`, `shadow.soft` y `elevation.floating`; `Glue.setLang()` en `i18n.js`. Guía en `docs/componentes/ajustes-de-accesibilidad.md`.
 - El tema (claro u oscuro) se comparte con uxrodrigo.com: `glue.js` guarda la elección también en una cookie `theme` del dominio `uxrodrigo.com` y la lee antes que `localStorage`; las páginas la aplican en el `<head>`, antes del primer pintado.
 - Componente `.g-banner`: barra de anuncio de ancho completo debajo del navbar, con un enlace y un botón para cerrar, en `action.primary` (navy; navy claro en oscuro). `glue.js` la oculta al cerrar y recuerda el cierre por id (`data-glue-banner`). La guía viva muestra uno en vivo bajo el navbar (sesión de descubrimiento gratis, enlaza a la página de reservas de uxrodrigo.com en una pestaña nueva) y la sección "Banner" en claro y oscuro. Guía en `docs/componentes/banner.md`. El mismo patrón que la barra de IxDF de las páginas de masterclass de uxrodrigo.com.
 - Enlace "WhatsApp" en las redes del footer, después de Instagram: abre un chat con +502 3109 2159 (`https://wa.me/50231092159`).

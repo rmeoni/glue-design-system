@@ -55,6 +55,7 @@ Glue es plano por defecto. La sombra solo indica que algo flota sobre la página
 |---|---|---|---|
 | `elevation.card` | `0 10px 40px rgba(21,49,128,.08)` | `0 4px 12px rgba(0,0,0,.12)` | Tarjetas |
 | `elevation.raised` | `0 15px 40px rgba(0,0,0,.11)` | igual | Popovers, menús |
+| `elevation.floating` | `0 0 14px rgba(0,0,0,.20)` | igual | Botón y panel de ajustes de accesibilidad |
 
 ## Tamaños de control
 

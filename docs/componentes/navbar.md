@@ -17,7 +17,6 @@ Barra superior fija con marca, enlaces y acciones.
       <div class="g-navbar__actions">
         <a class="g-button g-button--secondary g-button--md" href="/cv.pdf">Descargar CV</a>
         <a class="g-button g-button--md" href="/agendar">Agendar llamada</a>
-        <button class="g-theme-switch" type="button" role="switch" aria-checked="false" aria-label="Modo oscuro" data-glue-theme-toggle><svg viewBox="0 0 115 35" aria-hidden="true">…</svg></button>
         <button class="g-icon-button g-icon-button--plain g-navbar__menu-button" data-glue-menu aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">…</button>
       </div>
     </div>
@@ -28,8 +27,8 @@ Barra superior fija con marca, enlaces y acciones.
 
 | Ancho | Comportamiento |
 |---|---|
-| < 480 px | Marca + tema + menú. El CTA primario se repite dentro del panel con `--block`. |
-| 480–991 px | Marca + CTA primario + tema + menú. Enlaces en el panel. |
+| < 480 px | Marca + menú. El CTA primario se repite dentro del panel con `--block`. |
+| 480–991 px | Marca + CTA primario + menú. Enlaces en el panel. |
 | ≥ 992 px | Enlaces visibles con subrayado animado; desaparece el botón de menú. |
 | ≥ 1280 px | Aparece el botón secundario. |
 
@@ -43,6 +42,7 @@ Barra superior fija con marca, enlaces y acciones.
   - `"location"`: en una página de una sola pantalla con anclas, la sección que estás leyendo. Pon `data-glue-spy` en el `<header>` y `glue.js` lo actualiza al hacer scroll.
 - ✅ Cada enlace tiene un destino real. ❌ Nunca `href="#"`: si aún no existe, usa el estado deshabilitado.
 - ✅ Un solo CTA primario.
+- ✅ El tema y el idioma van en los [ajustes de accesibilidad](ajustes-de-accesibilidad.md), no en el navbar.
 - ❌ Sin desplegables anidados.
 
 ## Estados de los enlaces

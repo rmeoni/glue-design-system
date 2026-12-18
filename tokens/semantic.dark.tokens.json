@@ -7,7 +7,8 @@
       "surface":     { "$value": "{color.neutral.800}" },
       "surface-alt": { "$value": "{color.neutral.800}" },
       "raised":      { "$value": "{color.neutral.800}" },
-      "inverse":     { "$value": "{color.navy.200}" }
+      "inverse":     { "$value": "{color.navy.200}" },
+      "scrim":       { "$value": "#00000099", "$description": "Dims the page behind a modal sheet." }
     },
     "skeleton": {
       "$description": "Loading placeholders. Decorative: no contrast requirement, but the base must read against bg.page and bg.raised.",
@@ -34,7 +35,8 @@
     "border": {
       "default": { "$value": "{color.neutral.700}" },
       "control": { "$value": "{color.neutral.500}", "$description": "3.73:1 on neutral-900." },
-      "strong":  { "$value": "{color.neutral.100}" }
+      "strong":  { "$value": "{color.neutral.100}" },
+      "floating":{ "$value": "{color.neutral.700}", "$description": "Edge of a floating panel: blends in on light, visible on dark, where the shadow is not." }
     },
     "icon": {
       "spot": { "$value": "{color.neutral.100}", "$description": "Hand-made spot icons." }
@@ -53,6 +55,9 @@
       "chip-bg-selected":    { "$value": "{color.coral.400}" },
       "chip-fg-selected":    { "$value": "{color.neutral.900}" },
       "on-inverse":          { "$value": "{color.navy.700}", "$description": "Text actions on bg.inverse (snackbar action). 7.67:1 on navy.200." },
+      "floating-bg":         { "$value": "{color.navy.100}", "$description": "Round button fixed over the page (accessibility settings). Same in both themes." },
+      "floating-bg-hover":   { "$value": "{color.navy.200}" },
+      "floating-fg":         { "$value": "{color.navy.700}", "$description": "9.58:1 on action.floating-bg, 7.67:1 on its hover." },
       "disabled-bg":         { "$value": "{color.neutral.800}" },
       "disabled-fg":         { "$value": "{color.neutral.500}" }
     },
@@ -70,6 +75,7 @@
   "elevation": {
     "$type": "shadow",
     "card":  { "$value": "{shadow.sm}" },
-    "raised":{ "$value": "{shadow.lg}" }
+    "raised":{ "$value": "{shadow.lg}" },
+    "floating":{ "$value": "{shadow.soft}", "$description": "Button and panel of the accessibility settings." }
   }
 }

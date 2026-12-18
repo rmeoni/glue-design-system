@@ -42,7 +42,7 @@ Si una pantalla necesita CSS propio, **solo con tokens semánticos**:
 
 - Sin atributo, Glue sigue a `prefers-color-scheme`.
 - `data-theme="light"` o `"dark"` en `<html>` lo fuerza.
-- `examples/assets/glue.js` incluye el toggle que guarda la elección.
+- `examples/assets/glue.js` guarda la elección; el interruptor está en los [ajustes de accesibilidad](componentes/ajustes-de-accesibilidad.md).
 - No escribas reglas `[data-theme="dark"] .algo`: si un componente necesita una, falta un token semántico.
 
 ## 4. Cambiar o añadir tokens

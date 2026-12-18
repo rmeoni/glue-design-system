@@ -13,6 +13,7 @@ Objetivo: **WCAG 2.2 AA** en todo lo que se construye con Glue.
 | Objetivos táctiles | Controles de 44–48 px; los chips de 36 px tienen 8 px de separación |
 | Movimiento reducido | Transiciones desactivadas con `prefers-reduced-motion` |
 | Tema del sistema | Sigue `prefers-color-scheme` si no se fuerza |
+| Texto hasta 2.0x, más espacio y enlaces subrayados | [Ajustes de accesibilidad](componentes/ajustes-de-accesibilidad.md), en todas las páginas |
 | Saltar navegación | `.g-skip-link` |
 
 ## Lo que tienes que hacer tú
@@ -29,6 +30,7 @@ Objetivo: **WCAG 2.2 AA** en todo lo que se construye con Glue.
 
 - [ ] Se puede completar la tarea solo con teclado y el foco siempre se ve.
 - [ ] El zoom al 200% no rompe el layout; sin scroll horizontal a 320 px.
+- [ ] El tamaño de texto a 2.0x no corta palabras ni crea scroll horizontal.
 - [ ] Modo claro y oscuro revisados.
 - [ ] Ninguna información depende solo del color.
 - [ ] Los mensajes de error dicen cómo arreglarlo.

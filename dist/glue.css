@@ -111,6 +111,7 @@
   --shadow-sm: 0px 4px 12px 0px #0000001F;
   --shadow-card: 0px 10px 40px 0px #15318014;
   --shadow-lg: 0px 15px 40px 0px #0000001C;
+  --shadow-soft: 0px 0px 14px 0px #00000033;
   --duration-fast: 200ms;
   --duration-base: 300ms;
   --duration-moderate: 400ms;
@@ -166,6 +167,7 @@
   --color-bg-surface-alt: var(--color-navy-50);
   --color-bg-raised: var(--color-white);
   --color-bg-inverse: var(--color-navy-700);
+  --color-bg-scrim: #00000099;
   --color-skeleton-base: var(--color-neutral-100);
   --color-skeleton-highlight: var(--color-neutral-50);
   --color-footer-bg: var(--color-navy-700);
@@ -183,6 +185,7 @@
   --color-border-default: var(--color-neutral-200);
   --color-border-control: var(--color-neutral-500);
   --color-border-strong: var(--color-navy-700);
+  --color-border-floating: var(--color-white);
   --color-icon-spot: var(--color-navy-700);
   --color-focus-ring: var(--color-coral-600);
   --color-action-primary-bg: var(--color-navy-700);
@@ -197,6 +200,9 @@
   --color-action-chip-bg-selected: var(--color-coral-600);
   --color-action-chip-fg-selected: var(--color-white);
   --color-action-on-inverse: var(--color-navy-200);
+  --color-action-floating-bg: var(--color-navy-100);
+  --color-action-floating-bg-hover: var(--color-navy-200);
+  --color-action-floating-fg: var(--color-navy-700);
   --color-action-disabled-bg: var(--color-neutral-100);
   --color-action-disabled-fg: var(--color-neutral-500);
   --color-feedback-success-fg: var(--color-green-600);
@@ -209,6 +215,7 @@
   --color-feedback-info-bg: var(--color-navy-50);
   --elevation-card: var(--shadow-card);
   --elevation-raised: var(--shadow-lg);
+  --elevation-floating: var(--shadow-soft);
 }
 
 /* Dark theme, set explicitly */
@@ -218,6 +225,7 @@
   --color-bg-surface-alt: var(--color-neutral-800);
   --color-bg-raised: var(--color-neutral-800);
   --color-bg-inverse: var(--color-navy-200);
+  --color-bg-scrim: #00000099;
   --color-skeleton-base: var(--color-neutral-700);
   --color-skeleton-highlight: var(--color-neutral-600);
   --color-footer-bg: var(--color-neutral-900);
@@ -235,6 +243,7 @@
   --color-border-default: var(--color-neutral-700);
   --color-border-control: var(--color-neutral-500);
   --color-border-strong: var(--color-neutral-100);
+  --color-border-floating: var(--color-neutral-700);
   --color-icon-spot: var(--color-neutral-100);
   --color-focus-ring: var(--color-coral-400);
   --color-action-primary-bg: var(--color-navy-200);
@@ -249,6 +258,9 @@
   --color-action-chip-bg-selected: var(--color-coral-400);
   --color-action-chip-fg-selected: var(--color-neutral-900);
   --color-action-on-inverse: var(--color-navy-700);
+  --color-action-floating-bg: var(--color-navy-100);
+  --color-action-floating-bg-hover: var(--color-navy-200);
+  --color-action-floating-fg: var(--color-navy-700);
   --color-action-disabled-bg: var(--color-neutral-800);
   --color-action-disabled-fg: var(--color-neutral-500);
   --color-feedback-success-fg: var(--color-green-300);
@@ -261,6 +273,7 @@
   --color-feedback-info-bg: var(--color-navy-900);
   --elevation-card: var(--shadow-sm);
   --elevation-raised: var(--shadow-lg);
+  --elevation-floating: var(--shadow-soft);
 }
 
 /* Dark theme, following the OS when no theme is set */
@@ -271,6 +284,7 @@
     --color-bg-surface-alt: var(--color-neutral-800);
     --color-bg-raised: var(--color-neutral-800);
     --color-bg-inverse: var(--color-navy-200);
+    --color-bg-scrim: #00000099;
     --color-skeleton-base: var(--color-neutral-700);
     --color-skeleton-highlight: var(--color-neutral-600);
     --color-footer-bg: var(--color-neutral-900);
@@ -288,6 +302,7 @@
     --color-border-default: var(--color-neutral-700);
     --color-border-control: var(--color-neutral-500);
     --color-border-strong: var(--color-neutral-100);
+    --color-border-floating: var(--color-neutral-700);
     --color-icon-spot: var(--color-neutral-100);
     --color-focus-ring: var(--color-coral-400);
     --color-action-primary-bg: var(--color-navy-200);
@@ -302,6 +317,9 @@
     --color-action-chip-bg-selected: var(--color-coral-400);
     --color-action-chip-fg-selected: var(--color-neutral-900);
     --color-action-on-inverse: var(--color-navy-700);
+    --color-action-floating-bg: var(--color-navy-100);
+    --color-action-floating-bg-hover: var(--color-navy-200);
+    --color-action-floating-fg: var(--color-navy-700);
     --color-action-disabled-bg: var(--color-neutral-800);
     --color-action-disabled-fg: var(--color-neutral-500);
     --color-feedback-success-fg: var(--color-green-300);
@@ -314,7 +332,45 @@
     --color-feedback-info-bg: var(--color-navy-900);
     --elevation-card: var(--shadow-sm);
     --elevation-raised: var(--shadow-lg);
+    --elevation-floating: var(--shadow-soft);
   }
+}
+
+/* Text size, 1.0x to 2.0x (accessibility settings) */
+.g-text-scaled :is(body, h1, h2, h3, .g-h1, .g-h2, .g-h3, .g-stat__value, .g-navbar__inner, .g-a11y-panel) {
+  --font-size-11: calc(11px * var(--g-type-scale));
+  --font-size-13: calc(13px * var(--g-type-scale));
+  --font-size-14: calc(14px * var(--g-type-scale));
+  --font-size-15: calc(15px * var(--g-type-scale));
+  --font-size-17: calc(17px * var(--g-type-scale));
+  --font-size-18: calc(18px * var(--g-type-scale));
+  --font-size-20: calc(20px * var(--g-type-scale));
+  --font-size-24: calc(24px * var(--g-type-scale));
+  --font-size-36: calc(36px * var(--g-type-scale));
+  --font-size-40: calc(40px * var(--g-type-scale));
+  --font-size-48: calc(48px * var(--g-type-scale));
+  --font-line-height-16: calc(16px * var(--g-type-scale));
+  --font-line-height-20: calc(20px * var(--g-type-scale));
+  --font-line-height-24: calc(24px * var(--g-type-scale));
+  --font-line-height-28: calc(28px * var(--g-type-scale));
+  --font-line-height-30: calc(30px * var(--g-type-scale));
+  --font-line-height-32: calc(32px * var(--g-type-scale));
+  --font-line-height-48: calc(48px * var(--g-type-scale));
+  --font-line-height-60: calc(60px * var(--g-type-scale));
+  --typography-h1: var(--font-weight-bold) var(--font-size-48)/var(--font-line-height-60) var(--font-family-sans);
+  --typography-h1-mobile: var(--font-weight-bold) var(--font-size-40)/var(--font-line-height-48) var(--font-family-sans);
+  --typography-h2: var(--font-weight-bold) var(--font-size-36)/var(--font-line-height-48) var(--font-family-sans);
+  --typography-h3: var(--font-weight-bold) var(--font-size-24)/var(--font-line-height-32) var(--font-family-sans);
+  --typography-h4: var(--font-weight-bold) var(--font-size-20)/var(--font-line-height-28) var(--font-family-sans);
+  --typography-h5: var(--font-weight-bold) var(--font-size-17)/var(--font-line-height-24) var(--font-family-sans);
+  --typography-h6: var(--font-weight-bold) var(--font-size-15)/var(--font-line-height-20) var(--font-family-sans);
+  --typography-lead: var(--font-weight-regular) var(--font-size-18)/var(--font-line-height-30) var(--font-family-sans);
+  --typography-body: var(--font-weight-regular) var(--font-size-15)/var(--font-line-height-24) var(--font-family-sans);
+  --typography-quote: var(--font-weight-regular) var(--font-size-17)/var(--font-line-height-24) var(--font-family-sans);
+  --typography-small: var(--font-weight-regular) var(--font-size-13)/var(--font-line-height-20) var(--font-family-sans);
+  --typography-button: var(--font-weight-bold) var(--font-size-15)/var(--font-line-height-20) var(--font-family-sans);
+  --typography-chip: var(--font-weight-medium) var(--font-size-13)/var(--font-line-height-20) var(--font-family-sans);
+  --typography-label: var(--font-weight-semibold) var(--font-size-11)/var(--font-line-height-16) var(--font-family-sans);
 }
 
 /* ---- css/base.css ---- */
@@ -1203,10 +1259,10 @@ video {
 .g-snackbar__action:hover,
 .g-snackbar__close:hover { background-color: color-mix(in srgb, currentColor 12%, transparent); }
 
-/* Keep back-to-top clear of an open snackbar */
-.g-back-to-top { transition: bottom var(--duration-fast) var(--easing-standard); }
-body:has(.g-snackbar[data-open="true"]) .g-back-to-top {
-  bottom: calc(var(--space-4) + var(--size-control-lg) + var(--space-4));
+/* Keep the round buttons clear of an open snackbar (glue.js sets its height) */
+:is(.g-back-to-top, .g-a11y-button) { transition: bottom var(--duration-fast) var(--easing-standard); }
+body:has(.g-snackbar[data-open="true"]) {
+  --g-floating-bottom: calc(var(--space-4) + var(--g-snackbar-height, var(--size-control-lg)) + var(--space-4));
 }
 
 /* =========================================================
@@ -1345,7 +1401,7 @@ body:has(.g-snackbar[data-open="true"]) .g-back-to-top {
   .g-field__label, .g-eyebrow, .g-navbar__link, .g-stat__value, .g-stat__label,
   .g-breadcrumbs li, .g-footer li a, .g-footer__nav a, .g-footer__links a, .g-footer__email a, .g-footer__bottom-inner > :not(.g-footer__dot)),
 /* Controls: solid shapes */
-.g-is-loading :is(.g-button, .g-badge, .g-chip, .g-input, .g-textarea, .g-select, .g-icon-button, .g-theme-switch, .g-lang-toggle),
+.g-is-loading :is(.g-button, .g-badge, .g-chip, .g-input, .g-textarea, .g-select, .g-icon-button, .g-theme-switch, .g-lang-toggle, .g-a11y-button),
 /* Images that have not loaded yet */
 .g-js .g-media:not(:has(> img[data-loaded])) {
   background-color: var(--color-skeleton-base) !important;
@@ -1363,7 +1419,7 @@ body:has(.g-snackbar[data-open="true"]) .g-back-to-top {
           mask: linear-gradient(transparent 0 20%, #000 20% 80%, transparent 80%) 0 0 / 100% 1lh repeat-y content-box;
 }
 
-.g-is-loading :is(.g-button, .g-badge, .g-chip, .g-input, .g-textarea, .g-select, .g-icon-button, .g-theme-switch, .g-lang-toggle) {
+.g-is-loading :is(.g-button, .g-badge, .g-chip, .g-input, .g-textarea, .g-select, .g-icon-button, .g-theme-switch, .g-lang-toggle, .g-a11y-button) {
   border-color: transparent !important;
   box-shadow: none !important;
 }
@@ -1578,7 +1634,8 @@ body:has(.g-snackbar[data-open="true"]) .g-back-to-top {
 
 /* Language toggle, as on uxrodrigo.com: globe icon + the code of the language
    you switch to (EN / ES). The icon is inline SVG in currentColor, so it follows
-   the theme. On phones the bar has no room, so it lives in the menu panel. */
+   the theme. The pages of this site choose the language in the accessibility
+   settings instead; use one or the other. In a navbar it is hidden on phones. */
 .g-lang-toggle {
   display: inline-flex;
   flex: none;
@@ -1602,14 +1659,14 @@ body:has(.g-snackbar[data-open="true"]) .g-back-to-top {
   letter-spacing: var(--font-letter-spacing-label);
 }
 
-/* In the menu panel it is a full-width ghost button: globe + "English" / "Español" */
+/* In a menu panel it is a full-width ghost button: globe + "English" / "Español" */
 .g-button .g-lang-toggle__icon { width: var(--size-icon-md); height: var(--size-icon-md); }
 
 @media (max-width: 479px) {
   .g-navbar__actions .g-lang-toggle { display: none; }
 }
 
-/* Phones: brand + CTA + theme + menu do not fit in 343px, so the CTA
+/* Phones: brand + CTA + menu do not fit in 343px, so the CTA
    moves into the panel (repeat it there with .g-button--block). */
 @media (max-width: 479px) {
   .g-navbar__actions .g-button { display: none; }
@@ -1945,7 +2002,7 @@ body:has(.g-snackbar[data-open="true"]) .g-back-to-top {
 .g-back-to-top {
   position: fixed;
   right: var(--space-4);
-  bottom: var(--space-4);
+  bottom: var(--g-floating-bottom, var(--space-4));
   z-index: 40;
 }
 
@@ -2008,3 +2065,324 @@ body:has(.g-snackbar[data-open="true"]) .g-back-to-top {
 
 :is(.g-footer, .g-breadcrumbs) a:hover { text-decoration: none; }
 .g-breadcrumbs [aria-current="page"] { color: var(--color-text-primary); font-weight: var(--font-weight-medium); }
+
+/* =========================================================
+   ACCESSIBILITY SETTINGS (from uxrodrigo.com)
+   Round button fixed at the bottom right, above back-to-top, that opens a
+   panel; on phones, a bottom sheet over a dimmed page. accessibility.js
+   creates the markup and saves the choices. data-open runs the transition,
+   because <dialog> alone cannot fade out.
+   ========================================================= */
+.g-a11y-button {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--g-floating-bottom, var(--space-4));
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-control-md);
+  height: var(--size-control-md);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--color-action-floating-bg);
+  color: var(--color-action-floating-fg);
+  box-shadow: var(--elevation-floating);
+  cursor: pointer;
+}
+
+.g-a11y-button:hover { background-color: var(--color-action-floating-bg-hover); }
+.g-a11y-button svg { display: block; width: 28px; height: 28px; }
+
+body:has(.g-back-to-top) .g-a11y-button {
+  bottom: calc(var(--g-floating-bottom, var(--space-4)) + var(--size-control-md) + var(--space-3));
+}
+
+.g-a11y-panel {
+  position: fixed;
+  /* To the left of the round buttons */
+  inset: auto calc(var(--space-4) + var(--size-control-md) + var(--space-3)) var(--space-4) auto;
+  z-index: 70;
+  flex-direction: column;
+  width: 400px;
+  height: 560px;
+  max-width: none;
+  max-height: calc(100vh - 2 * var(--space-4));
+  max-height: calc(100dvh - 2 * var(--space-4));
+  margin: 0;
+  padding: 28px var(--space-8) var(--space-8);
+  overflow-y: auto;
+  border: var(--border-width-thin) solid var(--color-border-floating);
+  border-radius: var(--radius-xl);
+  background-color: var(--color-bg-raised);
+  color: var(--color-text-primary);
+  box-shadow: var(--elevation-floating);
+  font: var(--typography-body);
+  opacity: 0;
+  transform: translateY(var(--space-6));
+  transition: opacity var(--duration-base) var(--easing-standard),
+              transform var(--duration-base) var(--easing-standard);
+}
+
+.g-a11y-panel[open] { display: flex; }
+
+.g-a11y-panel[data-open="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+.g-a11y-panel__head {
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.g-a11y-panel__head .g-icon-button { flex: none; margin-right: -10px; }
+
+.g-a11y-panel__title { margin: 0; padding-top: var(--space-2); font: var(--typography-h4); }
+
+.g-a11y-panel__size {
+  flex: none;
+  padding-bottom: var(--space-5);
+  font-weight: var(--font-weight-semibold);
+}
+
+.g-a11y-panel__stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-2);
+  padding: var(--space-1);
+  border: var(--border-width-control) solid var(--color-action-secondary-border);
+  border-radius: var(--radius-full);
+}
+
+.g-a11y-panel__stepper button {
+  width: var(--size-control-md);
+  height: var(--size-control-md);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background-color: var(--color-action-primary-bg);
+  color: var(--color-action-primary-fg);
+  font: var(--font-weight-bold) 22px/1 var(--font-family-sans);
+  cursor: pointer;
+}
+
+.g-a11y-panel__stepper button:not([aria-disabled="true"]):hover { background-color: var(--color-action-primary-bg-hover); }
+
+/* At 1.0x or 2.0x: still the primary color, dimmed */
+.g-a11y-panel__stepper button[aria-disabled="true"] { opacity: .4; cursor: not-allowed; }
+
+.g-a11y-panel__value {
+  font-size: var(--font-size-17);
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+}
+
+.g-a11y-panel__row {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  width: 100%;
+  min-height: 60px;
+  padding: var(--space-2) 0;
+  border: 0;
+  border-top: var(--border-width-thin) solid var(--color-border-default);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  text-align: left;
+}
+
+.g-a11y-panel__row[hidden] { display: none; }
+button.g-a11y-panel__row { cursor: pointer; }
+
+.g-a11y-panel__language { flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+
+/* Two choices in one pill; the active one has aria-pressed="true" */
+.g-a11y-panel__segments {
+  display: flex;
+  padding: 2px;
+  border: var(--border-width-control) solid var(--color-action-secondary-border);
+  border-radius: var(--radius-full);
+}
+
+.g-a11y-panel__segments button {
+  min-height: var(--size-control-sm);
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-action-secondary-fg);
+  font: var(--font-weight-semibold) var(--font-size-14)/1.2 var(--font-family-sans);
+  cursor: pointer;
+}
+
+.g-a11y-panel__segments button:hover { background-color: var(--color-action-secondary-bg-hover); }
+
+.g-a11y-panel__segments button[aria-pressed="true"] {
+  background-color: var(--color-action-primary-bg);
+  color: var(--color-action-primary-fg);
+}
+
+.g-a11y-panel__switch {
+  position: relative;
+  flex: none;
+  width: 52px;
+  height: 30px;
+  border: 2px solid var(--color-border-control);
+  border-radius: var(--radius-full);
+  transition: background-color var(--duration-fast) var(--easing-standard),
+              border-color var(--duration-fast) var(--easing-standard);
+}
+
+.g-a11y-panel__switch::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-border-control);
+  transition: transform var(--duration-fast) var(--easing-standard),
+              background-color var(--duration-fast) var(--easing-standard);
+}
+
+[aria-checked="true"] > .g-a11y-panel__switch {
+  border-color: var(--color-action-primary-bg);
+  background-color: var(--color-action-primary-bg);
+}
+
+[aria-checked="true"] > .g-a11y-panel__switch::after {
+  background-color: var(--color-action-primary-fg);
+  transform: translateX(22px);
+}
+
+.g-a11y-panel__reset { flex: none; margin-top: auto; }
+
+@media (max-width: 767px) {
+  .g-a11y-panel {
+    inset: auto 0 0;
+    width: 100%;
+    height: auto;
+    max-height: 90vh;
+    max-height: 90dvh;
+    padding: 28px var(--space-6) calc(var(--space-6) + env(safe-area-inset-bottom, 0px));
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    opacity: 1;
+    transform: translateY(100%);
+  }
+
+  .g-a11y-panel::backdrop {
+    background-color: var(--color-bg-scrim);
+    opacity: 0;
+    transition: opacity var(--duration-base) var(--easing-standard);
+  }
+
+  .g-a11y-panel[data-open="true"]::backdrop { opacity: 1; }
+
+  .g-a11y-panel__reset { margin-top: var(--space-4); }
+  .g-a11y-lock { overflow: hidden; }
+}
+
+/* Small phones: keep the language choices beside their label */
+@media (max-width: 479px) {
+  .g-a11y-panel__language { column-gap: var(--space-2); }
+  .g-a11y-panel__segments button { padding: 0 10px; }
+}
+
+/* ---------- TEXT SIZE ----------
+   accessibility.js sets --g-text-scale (1 to 2) and .g-text-scaled on <html>.
+   tokens.css then multiplies every type token by --g-type-scale, which is the
+   same number unless an area sets its own below. Everything here is scoped to
+   .g-text-scaled, so at 1.0x nothing changes. */
+.g-text-scaled body { --g-type-scale: var(--g-text-scale); overflow-wrap: break-word; }
+
+/* The bar is one row with a fixed height: it keeps its size. The menu panel scales. */
+.g-text-scaled .g-navbar__inner { --g-type-scale: 1; font: var(--typography-body); }
+
+/* Narrow: its own text grows up to 1.3x */
+.g-text-scaled .g-a11y-panel { --g-type-scale: min(var(--g-text-scale), 1.3); }
+
+/* Headings start large, so they grow less where a word would not fit its column */
+.g-text-scaled .g-grid :is(h2, h3, .g-h2, .g-h3) { --g-type-scale: min(var(--g-text-scale), 1.5); }
+
+@media (max-width: 1199px) {
+  .g-text-scaled :is(h1, h2, h3, .g-h1, .g-h2, .g-h3, .g-stat__value) { --g-type-scale: min(var(--g-text-scale), 1.6); }
+}
+
+@media (max-width: 479px) {
+  .g-text-scaled :is(h1, h2, h3, .g-h1, .g-h2, .g-h3, .g-stat__value) {
+    --g-type-scale: min(var(--g-text-scale), 1.4);
+  }
+  .g-text-scaled .g-footer__email { font-size: calc(13px * min(var(--g-text-scale), 1.4)); }
+  /* From 1.5x, half a phone is too narrow for one column of text */
+  .g-text-scaled-lg .g-col-2 { grid-column: 1 / -1; }
+}
+
+/* Hyphenate long words in cards and on narrower screens instead of breaking them anywhere */
+.g-text-scaled .g-grid .g-card {
+  -webkit-hyphens: auto;
+  hyphens: auto;
+  hyphenate-limit-chars: 10 4 4;
+}
+
+@media (max-width: 1199px) {
+  .g-text-scaled :is(main, .g-footer) {
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 10 4 4;
+  }
+}
+
+.g-text-scaled .g-a11y-panel__title { --g-type-scale: min(var(--g-text-scale), 1.3); }
+
+/* Fixed heights become minimums and labels may wrap */
+.g-text-scaled .g-button:not(.g-navbar__inner .g-button) {
+  height: auto;
+  min-height: var(--size-control-lg);
+  padding-block: var(--space-2);
+  line-height: 1.3;
+  text-align: center;
+  white-space: normal;
+}
+.g-text-scaled .g-button--md:not(.g-navbar__inner .g-button) { min-height: var(--size-control-md); }
+.g-text-scaled .g-button--sm:not(.g-navbar__inner .g-button) { min-height: var(--size-control-sm); }
+
+.g-text-scaled :is(.g-chip, .g-badge) {
+  height: auto;
+  max-width: 100%;
+  padding-block: var(--space-1);
+  white-space: normal;
+}
+.g-text-scaled .g-chip { min-height: var(--size-control-sm); }
+.g-text-scaled .g-badge { min-height: 28px; }
+
+/* Let the text column shrink and wrap instead of pushing its row wider */
+.g-text-scaled :is(.g-check > span, .g-alert > :not(svg), .g-footer__main > *) { min-width: 0; }
+.g-text-scaled .g-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px * var(--g-text-scale)), 1fr)); }
+/* Snackbar: the action and close button drop below the message when there is no room */
+.g-text-scaled .g-snackbar { flex-wrap: wrap; justify-content: flex-end; }
+.g-text-scaled .g-snackbar__text { flex: 1 1 calc(100% - 120px); min-width: 0; }
+.g-text-scaled .g-snackbar__action { height: auto; min-height: var(--size-control-sm); }
+
+/* ---------- TEXT SPACING and UNDERLINED LINKS ---------- */
+.g-text-spacing :is(main, .g-footer) { letter-spacing: .04em; word-spacing: .12em; }
+.g-text-spacing :is(main, .g-footer) :is(p, li) { line-height: 1.9; }
+
+.g-underline-links :is(main, .g-footer) a:not(.g-button, .g-chip, .g-badge, .g-project-card, .g-logo),
+.g-underline-links .g-project-card__title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* The animated line would double it */
+.g-underline-links :is(.g-footer, .g-breadcrumbs) a::after { display: none; }

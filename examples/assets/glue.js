@@ -130,9 +130,12 @@
     if (text) {
       var msg = message || text.textContent;
       text.textContent = "";
-      setTimeout(function () { text.textContent = msg; }, 50);
+      setTimeout(function () { text.textContent = msg; measure(); }, 50);
     }
+    // The fixed round buttons move up by its real height (two lines, large text)
+    function measure() { root.style.setProperty("--g-snackbar-height", el.offsetHeight + "px"); }
     el.setAttribute("data-open", "true");
+    measure();
     armSnackbar(el);
     if (!el._glueWired) {
       el._glueWired = true;

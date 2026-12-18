@@ -21,6 +21,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const assets = {
   "dist/glue.css": /((?:\.\.\/)*dist\/glue\.css)(?:\?v=[0-9a-f]+)?(?=")/g,
   "examples/assets/glue.js": /((?:\.\.\/)*(?:examples\/)?assets\/glue\.js)(?:\?v=[0-9a-f]+)?(?=")/g,
+  "examples/assets/accessibility.js": /((?:\.\.\/)*(?:examples\/)?assets\/accessibility\.js)(?:\?v=[0-9a-f]+)?(?=")/g,
   "examples/assets/i18n.js": /((?:\.\.\/)*(?:examples\/)?assets\/i18n\.js)(?:\?v=[0-9a-f]+)?(?=")/g,
 };
 

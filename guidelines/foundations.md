@@ -67,7 +67,7 @@ Put spacing on the parent with `.g-stack` (vertical) or `.g-cluster` (horizontal
 
 ## Elevation
 
-`--elevation-card` for cards, `--elevation-raised` for floating menus. Otherwise flat.
+`--elevation-card` for cards, `--elevation-raised` for floating menus, `--elevation-floating` for the accessibility button and panel. Otherwise flat.
 
 ## Sizes
 

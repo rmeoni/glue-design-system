@@ -5,9 +5,10 @@
 
    Load it in <head> (not deferred) so the page never flashes the wrong language:
      <script src="assets/i18n.js"></script>
-   Add a toggle anywhere:  <button data-glue-lang-toggle>EN</button>
-     data-glue-lang-toggle="short" → "EN" / "ES"   (navbar)
-     data-glue-lang-toggle="long"  → "English" / "Español"  (menu panel)
+   The accessibility settings (accessibility.js) hold the language choice; they call
+   Glue.setLang("en" | "es"). Add a toggle anywhere else:  <button data-glue-lang-toggle>EN</button>
+     data-glue-lang-toggle="short" → "EN" / "ES"
+     data-glue-lang-toggle="long"  → "English" / "Español"
    For ambiguous one-off text, put the English on the element: <span data-en="M">L</span>
 
    Language choice, first match wins:
@@ -304,6 +305,16 @@
     ". Hover: la misma línea de 1 px que el navbar, en el color del enlace; el texto no cambia de color. Presionado:": ". Hover: the same 1 px line as the navbar, in the link's color; the text color doesn't change. Pressed:",
     "con la línea completa. Página actual:": "with the full line. Current page:",
     "Modo oscuro": "Dark mode",
+    "Ajustes de accesibilidad": "Accessibility settings",
+    "Tamaño del texto": "Text size",
+    "Reducir el tamaño del texto": "Decrease text size",
+    "Aumentar el tamaño del texto": "Increase text size",
+    "Idioma": "Language",
+    "Más espacio en el texto": "More text spacing",
+    "Subrayar enlaces": "Underline links",
+    "Restablecer ajustes": "Reset settings",
+    "Abrir ajustes": "Open settings",
+    "Botón redondo fijo abajo a la derecha, encima de \"Volver arriba\", en todas las páginas. Abre un panel (en el teléfono, una hoja inferior que oscurece la página) con tamaño del texto de 1.0x a 2.0x, idioma, modo oscuro, espacio en el texto y enlaces subrayados. Las preferencias se guardan.": "A round button fixed at the bottom right, above \"Back to top\", on every page. It opens a panel (on phones, a bottom sheet that dims the page) with text size from 1.0x to 2.0x, language, dark mode, text spacing and underlined links. Settings are saved.",
     "Enlaces de navegación": "Navigation links",
     "Los enlaces del navbar, del menú móvil y del footer en todos sus estados. Pasa el ratón o usa el teclado sobre la fila \"Normal\" para verlos en vivo.": "Navbar, mobile menu and footer links in every state. Hover or tab through the \"Normal\" row to see them live.",
     "Estado": "State",
@@ -505,14 +516,19 @@
     root.classList.remove("glue-i18n-pending");
   });
 
-  document.addEventListener("click", function (e) {
-    if (!e.target.closest("[data-glue-lang-toggle]")) return;
-    current = current === "en" ? "es" : "en";
+  function setLang(lang) {
+    if (lang === current || (lang !== "en" && lang !== "es")) return;
+    current = lang;
     save(current);
     apply(current);
+  }
+
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("[data-glue-lang-toggle]")) setLang(current === "en" ? "es" : "en");
   });
 
   window.Glue = window.Glue || {};
   window.Glue.lang = function () { return current; };
+  window.Glue.setLang = setLang;
   window.Glue.t = function (es) { return current === "en" ? (tr(es, "en") || es) : es; };
 })();

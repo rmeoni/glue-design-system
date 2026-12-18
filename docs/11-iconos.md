@@ -79,9 +79,10 @@ Algunos controles usan iconos de [Google Material Symbols](https://fonts.google.
 | `light_mode` | Interruptor de tema (`.g-theme-switch`), lado claro |
 | `dark_mode` | Interruptor de tema, lado oscuro |
 | `language` | Botón de idioma (`.g-lang-toggle`) |
+| `accessibility_new` | Botón de ajustes de accesibilidad (`.g-a11y-button`) |
 
 - Familia **Material Symbols Outlined**: relleno 0, peso 400, grado 0, tamaño óptico 24. Licencia Apache 2.0.
-- 22 px en el navbar (18 px bajo 480 px); 20–24 px en otros controles.
+- 22 px en los interruptores sueltos de tema e idioma (tema: 18 px bajo 480 px); 28 px en el botón de ajustes de accesibilidad; 20–24 px en otros controles.
 - SVG inline con `fill="currentColor"`, `aria-hidden="true"` y `focusable="false"`; toman `text.primary` en claro y oscuro. La etiqueta accesible va en el botón.
 - ✅ Descarga el SVG del icono desde Google Fonts. ❌ No cargues la fuente de iconos de Material.
 - ❌ No los mezcles con los iconos dibujados a mano en el mismo control.
