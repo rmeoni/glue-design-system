@@ -337,7 +337,7 @@
 }
 
 /* Text size, 1.0x to 2.0x (accessibility settings) */
-.g-text-scaled :is(body, h1, h2, h3, .g-h1, .g-h2, .g-h3, .g-stat__value, .g-navbar__inner, .g-a11y-panel) {
+.g-text-scaled :is(body, h1, h2, h3, .g-h1, .g-h2, .g-h3, .g-stat__value, .g-a11y-panel) {
   --font-size-11: calc(11px * var(--g-type-scale));
   --font-size-13: calc(13px * var(--g-type-scale));
   --font-size-14: calc(14px * var(--g-type-scale));
@@ -2313,8 +2313,30 @@ button.g-a11y-panel__row { cursor: pointer; }
    .g-text-scaled, so at 1.0x nothing changes. */
 .g-text-scaled body { --g-type-scale: var(--g-text-scale); overflow-wrap: break-word; }
 
-/* The bar is one row with a fixed height: it keeps its size. The menu panel scales. */
-.g-text-scaled .g-navbar__inner { --g-type-scale: 1; font: var(--typography-body); }
+/* Navbar: the text scales and the bar stays one row of the same height.
+   accessibility.js measures it and, only when it does not fit, adds in order:
+   --compact    hides the secondary button
+   --collapsed  moves the links into the menu button, as below 992px
+   --minimal    hides the primary button
+   What is hidden must also be in .g-navbar__panel. */
+.g-text-scaled :is(.g-navbar__brand, .g-navbar__links, .g-navbar__actions) { flex: none; white-space: nowrap; }
+
+/* The logo and the menu icon grow less, so both fit on the smallest phones */
+.g-text-scaled .g-navbar .g-logo { --logo-height: calc(var(--size-logo-sm) * min(var(--g-text-scale), 1.3)); }
+.g-text-scaled .g-navbar__menu-button svg { transform: scale(min(var(--g-text-scale), 1.5)); }
+
+@media (min-width: 480px) {
+  .g-text-scaled .g-navbar .g-logo { --logo-height: calc(var(--size-logo-md) * min(var(--g-text-scale), 1.3)); }
+}
+
+/* The menu scrolls when its larger text is taller than the screen */
+.g-text-scaled .g-navbar__panel { max-height: calc(100vh - 80px); max-height: calc(100dvh - 80px); overflow-y: auto; }
+
+.g-navbar--compact .g-navbar__actions .g-button--secondary,
+.g-navbar--minimal .g-navbar__actions .g-button,
+.g-navbar--collapsed .g-navbar__links { display: none; }
+.g-navbar--collapsed .g-navbar__menu-button { display: inline-flex; }
+.g-navbar--collapsed .g-navbar__panel[data-open="true"] { display: block; }
 
 /* Narrow: its own text grows up to 1.3x */
 .g-text-scaled .g-a11y-panel { --g-type-scale: min(var(--g-text-scale), 1.3); }
@@ -2353,7 +2375,7 @@ button.g-a11y-panel__row { cursor: pointer; }
 .g-text-scaled .g-a11y-panel__title { --g-type-scale: min(var(--g-text-scale), 1.3); }
 
 /* Fixed heights become minimums and labels may wrap */
-.g-text-scaled .g-button:not(.g-navbar__inner .g-button) {
+.g-text-scaled .g-button {
   height: auto;
   min-height: var(--size-control-lg);
   padding-block: var(--space-2);
@@ -2361,8 +2383,9 @@ button.g-a11y-panel__row { cursor: pointer; }
   text-align: center;
   white-space: normal;
 }
-.g-text-scaled .g-button--md:not(.g-navbar__inner .g-button) { min-height: var(--size-control-md); }
-.g-text-scaled .g-button--sm:not(.g-navbar__inner .g-button) { min-height: var(--size-control-sm); }
+.g-text-scaled .g-button--md { min-height: var(--size-control-md); }
+.g-text-scaled .g-button--sm { min-height: var(--size-control-sm); }
+.g-text-scaled .g-navbar__actions .g-button { white-space: nowrap; }
 
 .g-text-scaled :is(.g-chip, .g-badge) {
   height: auto;

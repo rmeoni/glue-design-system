@@ -5,6 +5,7 @@ Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versionado 
 ## [Sin publicar]
 
 ### Cambiado
+- El texto del navbar crece con el tamaño del texto de los ajustes de accesibilidad, de 1.0x a 2.0x, sin cambiar el alto de la barra. Cuando no cabe en una fila, `accessibility.js` añade `.g-navbar--compact`, `--collapsed` y `--minimal`: primero oculta el botón secundario, luego pasa los enlaces al botón de menú y por último oculta el botón principal. El menú se desplaza si es más alto que la pantalla.
 - Navbar sin interruptor de tema ni botón de idioma, en la barra y en el menú móvil de las cuatro páginas: ahora están en los ajustes de accesibilidad, como en uxrodrigo.com. `.g-theme-switch` y `.g-lang-toggle` siguen disponibles para interfaces sin ese panel.
 - En el teléfono, los botones redondos (accesibilidad y volver arriba) están 24 px más arriba, a 40 px del borde inferior.
 - El botón de volver arriba sube según el alto real del snackbar, también cuando ocupa dos líneas.

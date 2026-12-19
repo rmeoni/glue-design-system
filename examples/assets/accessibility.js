@@ -14,6 +14,8 @@
      --g-text-scale + .g-text-scaled    text size, 1.0x to 2.0x (.g-text-scaled-lg from 1.5x)
      .g-text-spacing                    more space between letters, words and lines
      .g-underline-links                 underlined links
+   On .g-navbar, when the larger text does not fit in one row:
+     .g-navbar--compact, --collapsed, --minimal
    Dark mode is a [data-glue-theme-toggle] row, handled by glue.js. Language uses
    Glue.setLang from i18n.js; without that file the row is hidden. */
 (function () {
@@ -201,16 +203,48 @@
     phone.addEventListener("change", function () { close(false); });
   }
 
+  /* ---- Navbar ----
+     One row: when larger text does not fit, hide things step by step. All of
+     them are in the menu panel too. */
+  var FIT = ["g-navbar--compact", "g-navbar--collapsed", "g-navbar--minimal"];
+  var bar = null;
+
+  function fitNavbar() {
+    var inner = bar && bar.querySelector(".g-navbar__inner");
+    if (!inner) return;
+    FIT.forEach(function (cls) { bar.classList.remove(cls); });
+    for (var i = 0; size > MIN && i < FIT.length && inner.scrollWidth > inner.clientWidth + 1; i++) bar.classList.add(FIT[i]);
+  }
+
+  // Before the first paint: as soon as the navbar has been parsed
+  var parsing = new MutationObserver(function () {
+    bar = document.querySelector(".g-navbar");
+    if (!bar || !bar.nextElementSibling) return;
+    parsing.disconnect();
+    fitNavbar();
+  });
+  parsing.observe(root, { childList: true, subtree: true });
+
+  function watchNavbar() {
+    parsing.disconnect();
+    bar = document.querySelector(".g-navbar");
+    fitNavbar();
+    window.addEventListener("resize", fitNavbar);
+    window.addEventListener("load", fitNavbar);
+    if (document.fonts) document.fonts.ready.then(fitNavbar);
+  }
+
   // Before i18n.js translates the page and glue.js syncs the theme switches
   document.addEventListener("DOMContentLoaded", function () {
     build();
     bind();
     syncUi();
-    new MutationObserver(syncUi).observe(root, { attributes: true, attributeFilter: ["lang"] });
+    watchNavbar();
+    new MutationObserver(function () { syncUi(); requestAnimationFrame(fitNavbar); }).observe(root, { attributes: true, attributeFilter: ["lang"] });
   });
 
   // Keep other open tabs in step
   window.addEventListener("storage", function (e) {
-    if (e.key === SIZE_KEY || e.key === toggles.spacing.key || e.key === toggles.links.key) { readAll(); apply(); }
+    if (e.key === SIZE_KEY || e.key === toggles.spacing.key || e.key === toggles.links.key) { readAll(); apply(); fitNavbar(); }
   });
 })();

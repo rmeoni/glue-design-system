@@ -28,7 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../dist/glue.css?v=c669a48c">
+  <link rel="stylesheet" href="../dist/glue.css?v=4e9e5f1b">
   <script>/* Theme before first paint: shared "theme" cookie (uxrodrigo.com), else this site's choice, else the OS (glue.js) */
     (function () {
       try {
@@ -46,7 +46,7 @@
     document.documentElement.classList.add("g-js", "g-is-loading");
     setTimeout(function () { document.documentElement.classList.remove("g-is-loading"); }, 4000);
   </script>
-  <script src="assets/accessibility.js?v=b1549bf5"></script>
+  <script src="assets/accessibility.js?v=c8a3a7fe"></script>
   <script src="assets/i18n.js?v=8c7d3db1"></script>
   <style>
     /* Style-guide only helpers (not part of Glue) */
@@ -64,6 +64,11 @@
     .sg-radius { display: flex; flex-wrap: wrap; gap: var(--space-6); }
     .sg-radius div { width: 96px; height: 96px; background: var(--color-bg-surface); border: 1px solid var(--color-border-control); display: grid; place-items: center; font: var(--typography-small); }
     .sg-ds-name { margin-left: var(--space-3); padding-left: var(--space-3); border-left: 1px solid var(--color-border-control); font-weight: var(--font-weight-semibold); font-size: var(--font-size-15); color: var(--color-text-secondary); }
+    /* Smallest phones, larger text: logo + "Glue" + menu have to fit in one row */
+    @media (max-width: 374px) {
+      .g-text-scaled .g-navbar .g-navbar__brand .g-logo { --logo-height: var(--size-logo-sm); }
+      .g-text-scaled .sg-ds-name { margin-left: var(--space-2); padding-left: var(--space-2); font-size: calc(15px * min(var(--g-text-scale), 1.3)); }
+    }
     .sg-logo-tile { display: grid; place-items: center; min-height: 180px; padding: var(--space-8); border-radius: var(--radius-lg); border: 1px solid var(--color-border-default); }
     .sg-logo-tile img { height: 36px; width: auto; border-radius: 0; }
     .sg-logo-tile--symbol img { height: 64px; }

@@ -108,7 +108,7 @@ const scaled = prim
   .filter((t) => t.path[0] === "font" && ["size", "line-height"].includes(t.path[1]))
   .map((t) => `  ${cssName(t.path)}: calc(${toCss(t.type, t.value)} * var(--g-type-scale));`)
   .concat(typo.map((t) => `  ${cssName(t.path)}: ${toCss(t.type, t.value)};`));
-const scaledAreas = ["body", "h1", "h2", "h3", ".g-h1", ".g-h2", ".g-h3", ".g-stat__value", ".g-navbar__inner", ".g-a11y-panel"];
+const scaledAreas = ["body", "h1", "h2", "h3", ".g-h1", ".g-h2", ".g-h3", ".g-stat__value", ".g-a11y-panel"];
 
 const css = [
   header,

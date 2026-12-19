@@ -114,6 +114,7 @@ Naming: `.g-{component}`, `--{variant}`, `__{part}`. State is set with native at
 ## Accessibility settings — `.g-a11y-button` + `dialog.g-a11y-panel`
 - On every page. Load `examples/assets/accessibility.js` in `<head>`, before `i18n.js`: it creates the button and the panel, so do not write their markup.
 - Button: 44px, bottom right, above `.g-back-to-top`. Panel: 400×560px beside it; under 768px, a bottom sheet over a dimmed page.
+- The navbar text scales too and stays one row: when it does not fit, the script adds `.g-navbar--compact`, `--collapsed`, `--minimal` (hide the secondary button, move the links into the menu, hide the primary button). Repeat every link and button in `.g-navbar__panel`.
 - Options: text size 1.0x–2.0x, language, dark mode, text spacing, underlined links. Do not repeat theme or language elsewhere.
 - Use type tokens (`--font-size-*`, `--typography-*`) for all text: px sizes do not grow. Do not give text containers a fixed height.
 

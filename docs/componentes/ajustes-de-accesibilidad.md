@@ -43,7 +43,8 @@ Botón redondo fijo abajo a la derecha que abre un panel con las preferencias de
 
 Por encima de 1.0x, `<html>` recibe `.g-text-scaled` y los tokens `font.size.*` y `font.line-height.*` se multiplican por `--g-type-scale`. Un texto hecho con `var(--font-size-*)` o `var(--typography-*)` crece solo; uno en px, no.
 
-- La barra del navbar no crece: es una fila de alto fijo. El menú móvil sí.
+- El navbar también crece, pero sigue siendo una fila del mismo alto. El logo llega a 1.3x y el icono del menú a 1.5x. Si no cabe, `accessibility.js` añade a `.g-navbar`, en este orden: `--compact` (oculta el botón secundario), `--collapsed` (los enlaces pasan al botón de menú, como bajo 992 px) y `--minimal` (oculta el botón principal).
+- Todo lo que hay en la barra debe estar también en `.g-navbar__panel`, porque puede ocultarse.
 - Los títulos crecen menos donde no cabrían: hasta 1.5x dentro de la retícula, 1.6x bajo 1200 px y 1.4x bajo 480 px. El texto del panel, hasta 1.3x.
 - Los botones, chips y badges pasan de alto fijo a alto mínimo, y su texto puede ocupar varias líneas.
 
