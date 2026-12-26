@@ -25,8 +25,8 @@ In React, use the same class names with `className`. Glue has no JS dependency.
 1. **Use Glue classes and CSS variables only.** Never write raw hex colors, raw px for spacing/radius, or custom shadows. If you need custom CSS, use semantic tokens: `var(--color-bg-surface)`, `var(--space-6)`, `var(--radius-md)`.
 2. **Never use primitive color tokens in components** (`--color-navy-700`). Use semantic ones (`--color-action-primary-bg`). Semantic tokens switch automatically in dark mode.
 3. **One primary button per view or per card.** Other actions are `g-button--secondary` or `g-button--ghost`.
-4. **Navy is for action, coral is for signalling.** Never make a button or a large background coral. Coral is for eyebrow labels, inline links, focus ring and selected chips.
-5. **Sentence case** for every heading, button and menu item. Uppercase only in `.g-eyebrow`, `.g-field__label`, `.g-chip` and `.g-badge` (the CSS does it; write the text in normal case).
+4. **Navy is for action, coral is for signalling.** Never make a button or a large background coral. Coral is for eyebrow labels, inline links and focus ring.
+5. **Sentence case** for every heading, button and menu item. Uppercase only in `.g-eyebrow` and `.g-field__label` (the CSS does it; write the text in normal case).
 6. **Every section heading is eyebrow + heading (+ lead).**
 7. **Accessibility is required:** one `<h1>` per page, `<label for>` on every field, `aria-label` on icon buttons, `aria-pressed` on chips/toggles, `aria-invalid` + `aria-describedby` on fields with errors, `alt` on images. Never convey state by color alone.
 8. **Dark mode must work.** Do not write `[data-theme="dark"]` overrides; if something needs one, you are using the wrong token.

@@ -43,7 +43,7 @@ Logos e iconos **nunca** llevan radio.
 
 | Token | Valor | Uso |
 |---|---|---|
-| `border-width.thin` | 1 px | Tarjetas, divisores, chips |
+| `border-width.thin` | 1 px | Tarjetas, divisores |
 | `border-width.control` | 1.5 px | Botón secundario, campos |
 | `border-width.focus` | 2 px | Anillo de foco, borde de cita |
 
@@ -61,7 +61,7 @@ Glue es plano por defecto. La sombra solo indica que algo flota sobre la página
 
 | Token | px | Uso |
 |---|---|---|
-| `size.control-sm` | 36 | Chips, botones pequeños, flechas de calendario |
+| `size.control-sm` | 36 | Botones pequeños, flechas de calendario |
 | `size.control-md` | 44 | Navegación, botones de icono (objetivo táctil mínimo) |
 | `size.control-lg` | 48 | Botón por defecto, campos |
 | `size.icon-sm/md/lg` | 16 / 20 / 24 | Iconos |

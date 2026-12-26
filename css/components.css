@@ -8,7 +8,8 @@
    Primary (filled), secondary (outline), ghost (text).
    Sizes: sm 36 · md 44 · lg 48 (default). Always pill-shaped.
    ========================================================= */
-.g-button {
+.g-button,
+.g-chip {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -34,19 +35,22 @@
   text-decoration: none;
 }
 
-.g-button svg {
+.g-button svg,
+.g-chip svg {
   width: var(--size-icon-md);
   height: var(--size-icon-md);
   flex: none;
 }
 
-.g-button--secondary {
+.g-button--secondary,
+.g-chip {
   border-color: var(--color-action-secondary-border);
   background-color: transparent;
   color: var(--color-action-secondary-fg);
 }
 
-.g-button--secondary:hover {
+.g-button--secondary:hover,
+.g-chip:hover {
   background-color: var(--color-action-secondary-bg-hover);
   color: var(--color-action-secondary-fg);
 }
@@ -72,7 +76,7 @@
   --color-action-secondary-fg: var(--color-text-on-inverse);
 }
 
-.g-section--inverse :is(.g-button--secondary, .g-button--ghost):hover {
+.g-section--inverse :is(.g-button--secondary, .g-button--ghost, .g-chip:not([aria-pressed="true"])):hover {
   background-color: var(--color-text-on-inverse);
   color: var(--color-bg-inverse);
 }
@@ -82,7 +86,9 @@
 .g-button--block { display: flex; width: 100%; }
 
 .g-button:disabled,
-.g-button[aria-disabled="true"] {
+.g-button[aria-disabled="true"],
+.g-chip:disabled,
+.g-chip[aria-disabled="true"] {
   border-color: transparent;
   background-color: var(--color-action-disabled-bg);
   color: var(--color-action-disabled-fg);
@@ -137,51 +143,34 @@
 
 /* =========================================================
    CHIP (interactive filter) and BADGE (static tag)
-   Selected state comes from aria-pressed="true": coral fill,
-   heavier text and a check, so it is not shown by color alone.
+   An unselected chip is a secondary button: it shares those rules in the
+   BUTTON section. Selected (aria-pressed="true") takes the badge look at
+   button size and text and adds a check, so it is not shown by color alone.
    ========================================================= */
-.g-chip,
 .g-badge {
   display: inline-flex;
   align-items: center;
-  height: var(--size-control-sm);
-  padding: 0 14px;
+  height: 28px;
+  padding: 0 var(--space-3);
   border-radius: var(--radius-full);
-  background-color: var(--color-action-chip-bg);
-  color: var(--color-action-chip-fg);
-  font: var(--typography-chip);
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
-.g-badge {
-  height: 28px;
-  padding: 0 var(--space-3);
-  font-size: var(--font-size-11);
-  letter-spacing: var(--font-letter-spacing-label);
+/* Shared look: badge and selected chip */
+.g-badge,
+.g-chip[aria-pressed="true"]:where(:not(:disabled, [aria-disabled="true"])) {
+  border-color: transparent;
+  background-color: var(--color-action-chip-bg);
+  color: var(--color-action-chip-fg);
 }
 
-.g-chip {
-  border: var(--border-width-thin) solid var(--color-border-control);
-  cursor: pointer;
-  transition: background-color var(--duration-fast) var(--easing-standard),
-              color var(--duration-fast) var(--easing-standard);
-}
-
-.g-chip:hover { background-color: var(--color-action-chip-bg-hover); }
-
-.g-chip[aria-pressed="true"] {
-  border-color: var(--color-action-chip-bg-selected);
-  background-color: var(--color-action-chip-bg-selected);
-  color: var(--color-action-chip-fg-selected);
-  font-weight: var(--font-weight-semibold);
-}
+.g-badge { font: var(--typography-chip); }
 
 .g-chip[aria-pressed="true"]::before {
   content: "";
+  flex: none;
   width: 12px;
   height: 12px;
-  margin-right: 6px;
   background-color: currentColor;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5 4.8 9.2 10 3.5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5 4.8 9.2 10 3.5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
@@ -1660,7 +1649,7 @@ button.g-a11y-panel__row { cursor: pointer; }
 .g-text-scaled .g-a11y-panel__title { --g-type-scale: min(var(--g-text-scale), 1.3); }
 
 /* Fixed heights become minimums and labels may wrap */
-.g-text-scaled .g-button {
+.g-text-scaled :is(.g-button, .g-chip) {
   height: auto;
   min-height: var(--size-control-lg);
   padding-block: var(--space-2);
@@ -1672,14 +1661,13 @@ button.g-a11y-panel__row { cursor: pointer; }
 .g-text-scaled .g-button--sm { min-height: var(--size-control-sm); }
 .g-text-scaled .g-navbar__actions .g-button { white-space: nowrap; }
 
-.g-text-scaled :is(.g-chip, .g-badge) {
+.g-text-scaled .g-badge {
   height: auto;
+  min-height: 28px;
   max-width: 100%;
   padding-block: var(--space-1);
   white-space: normal;
 }
-.g-text-scaled .g-chip { min-height: var(--size-control-sm); }
-.g-text-scaled .g-badge { min-height: 28px; }
 
 /* Let the text column shrink and wrap instead of pushing its row wider */
 .g-text-scaled :is(.g-check > span, .g-alert > :not(svg), .g-footer__main > *) { min-width: 0; }

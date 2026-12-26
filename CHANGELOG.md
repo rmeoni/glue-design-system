@@ -5,6 +5,8 @@ Formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), versionado 
 ## [Sin publicar]
 
 ### Cambiado
+- Chip (`.g-chip`): sin seleccionar es igual que el botón secundario (48 px, 15 px en negrita, sin mayúsculas, mismo borde, hover y foco; comparten reglas). Seleccionado toma el estilo del badge (fondo `action.chip-bg`, sin borde) con el alto y el texto del botón (15 px) y añade un check; ya no usa coral. `color.action.chip-bg-selected` y `-fg-selected` quedan obsoletos.
+- Badge (`.g-badge`): `typography.chip` pasa de 13 px y 500 a 15 px y 700, y el badge lo usa tal cual (antes 11 px). Chip y badge ya no fuerzan mayúsculas, y el badge ya no lleva el tracking de label.
 - El texto del navbar crece con el tamaño del texto de los ajustes de accesibilidad, de 1.0x a 2.0x, sin cambiar el alto de la barra. Cuando no cabe en una fila, `accessibility.js` añade `.g-navbar--compact`, `--collapsed` y `--minimal`: primero oculta el botón secundario, luego pasa los enlaces al botón de menú y por último oculta el botón principal. El menú se desplaza si es más alto que la pantalla.
 - Navbar sin interruptor de tema ni botón de idioma, en la barra y en el menú móvil de las cuatro páginas: ahora están en los ajustes de accesibilidad, como en uxrodrigo.com. `.g-theme-switch` y `.g-lang-toggle` siguen disponibles para interfaces sin ese panel.
 - En el teléfono, los botones redondos (accesibilidad y volver arriba) están 24 px más arriba, a 40 px del borde inferior.

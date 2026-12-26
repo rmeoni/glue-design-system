@@ -17,13 +17,13 @@ All values are CSS custom properties from `css/tokens.css`. Source of truth: `to
 | `--color-text-link` | #AD412A | #F96A4C | Inline links |
 | `--color-text-on-inverse` | #FFFFFF | #020C4C | Text on bg-inverse |
 | `--color-border-default` | #D4D4D6 | #2A2A2A | Dividers, card edges (decorative) |
-| `--color-border-control` | #6B6B6E | #6B6B6E | Input/chip edges (≥3:1) |
+| `--color-border-control` | #6B6B6E | #6B6B6E | Input/icon button edges (≥3:1) |
 | `--color-border-strong` | #153180 | #E8E8E8 | Input hover/focus |
 | `--color-focus-ring` | #AD412A | #F96A4C | Focus outline |
 | `--color-action-primary-bg` / `-bg-hover` / `-fg` | #153180 / #071C62 / #FFF | #BED1F9 / #DEE8FE / #020C4C | Primary button |
 | `--color-action-secondary-border` / `-fg` / `-bg-hover` | #153180 / #153180 / #F1F5FF | #E8E8E8 / #E8E8E8 / #2A2A2A | Secondary and ghost button |
-| `--color-action-chip-bg` / `-bg-hover` / `-fg` | #F1F5FF / #DEE8FE / #153180 | #2A2A2A / #525255 / #E8E8E8 | Chip, badge |
-| `--color-action-chip-bg-selected` / `-fg-selected` | #AD412A / #FFF | #F96A4C / #0A0A0A | Selected chip |
+| `--color-action-chip-bg` / `-bg-hover` / `-fg` | #F1F5FF / #DEE8FE / #153180 | #2A2A2A / #525255 / #E8E8E8 | Badge, selected chip |
+| `--color-action-chip-bg-selected` / `-fg-selected` | #F1F5FF / #153180 | #2A2A2A / #E8E8E8 | Deprecated, use `chip-bg` / `chip-fg` |
 | `--color-action-on-inverse` | #BED1F9 | #153180 | Text action on bg-inverse (snackbar) |
 | `--color-skeleton-base` / `-highlight` | #E8E8E8 / #F7F7F8 | #2A2A2A / #525255 | Loading skeleton |
 | `--color-footer-bg` / `-bottom-bg` | #153180 / #071C62 | #0A0A0A / #000000 | Footer surface and bottom bar |
@@ -50,7 +50,7 @@ Font: Inter (400, 500, 600, 700, 800). Apply with the `font` shorthand: `font: v
 | `--typography-body` | 15/24 | 400 | Default |
 | `--typography-small` / `.g-small` | 13/20 | 400 | Meta, hints, captions |
 | `--typography-label` / `.g-eyebrow` | 11/16, +0.8px, uppercase | 600 | Eyebrow, form labels |
-| `--typography-chip` | 13/20, uppercase | 500 | Chips |
+| `--typography-chip` | 15/20 | 700 | Badges |
 | `--typography-button` | 15/20 | 700 | Buttons |
 
 Reading width: 570–770px. Never full-width paragraphs.

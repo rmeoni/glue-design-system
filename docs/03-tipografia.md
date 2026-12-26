@@ -24,7 +24,7 @@ Pila de reserva: `Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-seri
 | Quote | `typography.quote` | 17 / 24 | 400 | Citas |
 | Small | `typography.small` | 13 / 20 | 400 | Metadatos, ayudas, pies de foto |
 | Button | `typography.button` | 15 / 20 | 700 | Botones |
-| Chip | `typography.chip` | 13 / 20 | 500 | Chips, **siempre en mayúsculas** |
+| Chip | `typography.chip` | 15 / 20 | 700 | Badges, sin mayúsculas forzadas |
 | Label | `typography.label` | 11 / 16 · +0.8 px | 600 | Eyebrow y labels de formulario, **siempre en mayúsculas** |
 
 En CSS cada estilo es un shorthand `font`: `font: var(--typography-h2);`. El tracking del label está en `--typography-label-letter-spacing` (o `--font-letter-spacing-label`).
@@ -46,6 +46,6 @@ El bloque más reconocible de Glue: eyebrow coral + título + entradilla.
 - **Sentence case** en títulos y botones. (En uxrodrigo.com los H2/H3 se capitalizan con CSS; Glue lo retira por legibilidad y por consistencia con los botones.)
 - Ancho de lectura: **570–770 px** (`layout.container-narrow` / `-medium`). Nunca párrafos a 1170 px.
 - No saltes niveles de encabezado por estética: usa la clase `.g-h3` sobre un `<h2>` si necesitas otro tamaño.
-- Mayúsculas solo en `label` y `chip`, y siempre con el tracking del token.
+- Mayúsculas solo en `label`, y siempre con el tracking del token.
 - Máximo **tres estilos** de texto por tarjeta.
 - Peso 800 solo para el logotipo / wordmark.

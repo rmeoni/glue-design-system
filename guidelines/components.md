@@ -17,7 +17,7 @@ Naming: `.g-{component}`, `--{variant}`, `__{part}`. State is set with native at
 - Always `aria-label`; SVG gets `aria-hidden="true"`.
 
 ## Chip — `.g-chip` inside `.g-chip-group`
-- Interactive filter/selection. `<button aria-pressed="true|false">`. Selected = coral fill + check (automatic).
+- Interactive filter/selection. `<button aria-pressed="true|false">`. Unselected = identical to `.g-button--secondary` (48px, same hover and focus). Selected = the `.g-badge` look (tint fill, no border) at button size (48px, 15px bold) + check (automatic).
 - Group gets `role="group"` and `aria-label`.
 
 ## Badge — `.g-badge`

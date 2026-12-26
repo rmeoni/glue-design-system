@@ -612,12 +612,12 @@
     "chip": {
       "$value": {
         "fontFamily": "{font.family.sans}",
-        "fontWeight": "{font.weight.medium}",
-        "fontSize": "{font.size.13}",
+        "fontWeight": "{font.weight.bold}",
+        "fontSize": "{font.size.15}",
         "lineHeight": "{font.line-height.20}",
         "letterSpacing": "{font.letter-spacing.normal}"
       },
-      "$description": "Always uppercase."
+      "$description": "Badge. Sentence case."
     },
     "label": {
       "$value": {
@@ -766,10 +766,12 @@
           "$value": "{color.navy.700}"
         },
         "chip-bg-selected": {
-          "$value": "{color.coral.600}"
+          "$value": "{color.navy.50}",
+          "$description": "Deprecated: selected chips use action.chip-bg, like the badge."
         },
         "chip-fg-selected": {
-          "$value": "{color.white}"
+          "$value": "{color.navy.700}",
+          "$description": "Deprecated: selected chips use action.chip-fg, like the badge."
         },
         "on-inverse": {
           "$value": "{color.navy.200}",
@@ -968,10 +970,12 @@
           "$value": "{color.neutral.100}"
         },
         "chip-bg-selected": {
-          "$value": "{color.coral.400}"
+          "$value": "{color.neutral.700}",
+          "$description": "Deprecated: selected chips use action.chip-bg, like the badge."
         },
         "chip-fg-selected": {
-          "$value": "{color.neutral.900}"
+          "$value": "{color.neutral.100}",
+          "$description": "Deprecated: selected chips use action.chip-fg, like the badge."
         },
         "on-inverse": {
           "$value": "{color.navy.700}",

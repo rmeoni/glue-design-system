@@ -17,7 +17,7 @@ La accesibilidad no es una fase: viene incluida en cada token y componente.
 
 - Texto con contraste **AA (4.5:1)** como mínimo; bordes de controles **3:1**.
 - **Foco visible** en todo lo interactivo: anillo coral de 2 px con 2 px de separación.
-- **Nunca solo color.** El chip seleccionado lleva check y peso 600; el error lleva texto, no solo borde rojo.
+- **Nunca solo color.** El chip seleccionado lleva check; el error lleva texto, no solo borde rojo.
 - Objetivos táctiles de **44 px** como mínimo en navegación e iconos.
 - Respeta `prefers-reduced-motion` y `prefers-color-scheme`.
 
@@ -34,7 +34,7 @@ Ningún componente lleva un hex, un px suelto ni una sombra a mano.
 Una estética sobria con dos acentos que se reconocen.
 
 - **Navy** para actuar: botones, enlaces de navegación, secciones de cierre.
-- **Coral** para señalar: eyebrows, enlaces en texto, foco, selección. Nunca como fondo de un botón.
+- **Coral** para señalar: eyebrows, enlaces en texto, foco. Nunca como fondo de un botón.
 - Mucho aire: secciones de 128 px en escritorio, contenido de lectura a 770 px.
 - Formas suaves: botones y chips en píldora, tarjetas a 32 px, imágenes a 48 px.
 

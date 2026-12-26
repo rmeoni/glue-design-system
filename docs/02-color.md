@@ -59,14 +59,14 @@ Separados del coral para que un error nunca se confunda con el acento de marca.
 | `color.text.link` | coral.600 | coral.400 | Enlaces dentro de texto |
 | `color.text.on-inverse` | white | navy.900 | Texto sobre `bg.inverse` |
 | `color.border.default` | neutral.200 | neutral.700 | Divisores (decorativo) |
-| `color.border.control` | neutral.500 | neutral.500 | Bordes de campos y chips (≥3:1) |
+| `color.border.control` | neutral.500 | neutral.500 | Bordes de campos y botones de icono (≥3:1) |
 | `color.border.strong` | navy.700 | neutral.100 | Hover y foco de campos |
 | `color.border.floating` | white | neutral.700 | Borde del panel de ajustes: solo se nota en oscuro |
 | `color.focus-ring` | coral.600 | coral.400 | Anillo de foco |
 | `color.action.primary-bg` / `-hover` / `-fg` | navy.700 / 800 / white | navy.200 / 100 / navy.900 | Botón primario |
 | `color.action.secondary-border` / `-fg` / `-bg-hover` | navy.700 / navy.700 / navy.50 | neutral.100 / neutral.100 / neutral.700 | Botón secundario y ghost |
-| `color.action.chip-bg` / `-hover` / `-fg` | navy.50 / navy.100 / navy.700 | neutral.700 / 600 / 100 | Chip y badge |
-| `color.action.chip-bg-selected` / `-fg-selected` | coral.600 / white | coral.400 / neutral.900 | Chip seleccionado |
+| `color.action.chip-bg` / `-hover` / `-fg` | navy.50 / navy.100 / navy.700 | neutral.700 / 600 / 100 | Badge y chip seleccionado |
+| `color.action.chip-bg-selected` / `-fg-selected` | navy.50 / navy.700 | neutral.700 / neutral.100 | Obsoleto: el chip seleccionado usa `chip-bg` / `chip-fg` |
 | `color.action.disabled-bg` / `-fg` | neutral.100 / 500 | neutral.800 / 500 | Deshabilitado |
 | `color.action.on-inverse` | navy.200 | navy.700 | Acción de texto sobre `bg.inverse` (snackbar) |
 | `color.action.floating-bg` / `-hover` / `-fg` | navy.100 / 200 / 700 | igual | Botón de ajustes de accesibilidad |
@@ -98,9 +98,9 @@ En CSS cada token es una variable: `color.action.primary-bg` → `var(--color-ac
 ## Reglas
 
 - ✅ Usa siempre el token semántico. ❌ `color: #153180`.
-- ✅ Coral para señalar (texto pequeño, foco, selección). ❌ Botones con fondo coral.
+- ✅ Coral para señalar (texto pequeño, foco). ❌ Botones con fondo coral.
 - ✅ Un solo `bg.inverse` por página, normalmente la sección de contacto final.
-- ✅ Sobre un fondo claro tintado (`navy.50`, `navy.100`, el celeste claro del hover y de los chips) el texto es siempre `navy.700`. ❌ Texto blanco o heredado de `--inverse` sobre ese celeste: no llega a 4.5:1.
+- ✅ Sobre un fondo claro tintado (`navy.50`, `navy.100`, el celeste claro del hover y de los badges) el texto es siempre `navy.700`. ❌ Texto blanco o heredado de `--inverse` sobre ese celeste: no llega a 4.5:1.
 - ✅ En `.g-section--inverse` usa `g-button--secondary` o `g-button--ghost` tal cual: el sistema los adapta (borde y texto `text.on-inverse`; en hover se invierten). ❌ `style="color: inherit"` o `border-color: currentColor` en un botón: el estilo inline gana al `:hover` y rompe el contraste.
 - ❌ No pongas `border.default` en un control: no llega a 3:1. Usa `border.control`.
 - ❌ No uses `red` para destacar algo positivo ni `coral` para un error.
